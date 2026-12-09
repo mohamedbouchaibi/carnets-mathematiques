@@ -1,0 +1,33 @@
+name: certificats
+
+on:
+  push:
+    paths: ["certificats/**", ".github/workflows/certificats.yml"]
+  pull_request:
+    paths: ["certificats/**"]
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install sympy numpy
+      # each script checks its claims with asserts and rewrites its .json; the .json must come out identical
+      - name: run every script
+        run: |
+          cp -r certificats /tmp/run && cd /tmp/run
+          for s in *.py; do
+            echo "::group::$s"
+            python "$s"
+            echo "::endgroup::"
+          done
+      - name: compare the data
+        run: |
+          for f in certificats/*.json; do
+            cmp "$f" "/tmp/run/$(basename "$f")"
+            echo "$(basename "$f") ok"
+          done
