@@ -363,8 +363,8 @@ class Rewriter:
         s = re.sub(r"\\(needspace|vspace\*?|hspace\*?)\{[^}]*\}", "", s)
         s = re.sub(r"\\(phantomsection|clearpage|newpage|noindent|smallskip|medskip|bigskip)\b", "", s)
         s = re.sub(r"\\addcontentsline\{[^}]*\}\{[^}]*\}\{(?:[^{}]|\{[^{}]*\})*\}", "", s)
-        s = re.sub(r"\\JoindreCertificat\{([^}]*)\}",
-                   lambda m: f"\\begin{{certificat}}\\href{{{REPO}/blob/main/certificats/{m[1]}}}{{\\texttt{{{m[1]}}}}}\\end{{certificat}}", s)
+        # \JoindreCertificat only attaches a file to the pdf; nothing shows on the page
+        s = re.sub(r"\\JoindreCertificat\{[^}]*\}", "", s)
         s = re.sub(r"\\begin\{samepage\}|\\end\{samepage\}", "", s)
         pics = []
 

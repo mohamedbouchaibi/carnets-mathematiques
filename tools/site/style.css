@@ -34,4 +34,3 @@ svg.picture text { stroke: none; fill: currentColor; }
 .bibentry { margin-bottom: 0.8em; }
 .bibentry p { display: inline; }
 .bibnum { margin-right: 0.4em; }
-.certificat p::before { content: "Fichier joint : "; }
