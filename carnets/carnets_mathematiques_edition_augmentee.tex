@@ -4783,6 +4783,504 @@ finies donnent alors des duaux globaux. Cette conclusion est conditionnelle
 au même argument de rigidité, et n'est pas une seconde preuve indépendante.
 
 
+\section{Rigidité ponctuelle et idéal des objets négligeables}
+\label{RP:section}
+
+Le théorème~\ref{RM:additive} suppose un partenaire pour chaque simple.
+Nous montrons ici qu'un partenaire bilatère suffit, puis qu'il suffit
+de le demander pour un seul simple. On obtient une description complète
+de la rigidité dans les catégories monoïdales semi-simples finies à unité
+simple. Toutes les conclusions de cette section dépendent du
+théorème~\ref{RM:additive}; elles appellent la même vérification
+indépendante.
+
+\paragraph{Hypothèses (S).} $\mathcal C$ est une catégorie monoïdale
+additive, de produit tensoriel biadditif. Elle est semi-simple au sens
+de la section~\ref{RM:section}: tout objet est une somme finie de
+simples, les morphismes entre simples non isomorphes sont nuls et
+l'anneau d'endomorphismes de chaque simple est un corps gauche. L'unité
+est simple et les classes de simples sont en nombre fini. Aucun corps de
+base ni aucune hypothèse de partenaire n'est supposé. On note $\mathcal B$
+l'ensemble des classes de simples, $N_{ab}^c$ la multiplicité de $c$
+dans $a\otimes b$, et $u\mid X$ lorsque $u$ est un facteur direct de $X$.
+
+\subsection{Des partenaires bilatères aux partenaires unilatères}
+
+Appelons \emph{$\mathbb Z_+$-anneau unitaire} de rang fini un
+$\mathbb Z$-module libre de base finie $\mathcal B\ni1$, muni d'une
+multiplication associative unitaire de constantes de structure
+$N_{ab}^c\ge0$. Nous n'imposons ni involution ni condition sur la
+multiplicité de l'unité : ce n'est pas un anneau basé au sens usuel.
+Un élément $b\in\mathcal B$ a un \emph{partenaire à gauche} si
+$N_{ab}^1>0$ pour un $a\in\mathcal B$.
+
+\begin{lemma}[Perron--Frobenius pour les partenaires]
+\label{RP:pf}
+Supposons que, pour tout $b\in\mathcal B$, il existe $x,y\in\mathcal B$
+tels que $1$ apparaisse dans $xby$. Alors tout $b\in\mathcal B$ possède
+un partenaire à gauche et un partenaire à droite.
+\end{lemma}
+
+\begin{proof}
+Posons $s=\sum_{b\in\mathcal B}b$, notons $L_s$ et $R_s$ les
+multiplications à gauche et à droite par $s$ et $T=L_sR_s$, de sorte que
+$Tb=sbs$. La matrice de $T$ est strictement positive : pour $b,c$
+quelconques, choisissons $x,y$ avec $1$ dans $xby$ ; alors $c$ apparaît
+dans $(cx)by$, donc dans $zby$ pour un élément $z$ de la base apparaissant
+dans $cx$, et le coefficient de $c$ dans $sbs$ est positif.
+
+Par Perron--Frobenius, $T$ a des vecteurs propres à droite et à gauche
+$w,u$ strictement positifs, de droites propres uniques. Comme $L_s$ et
+$R_s$ commutent par associativité, $L_s$ commute avec $T$ et préserve ces
+deux droites :
+\[
+ L_sw=\lambda w,\qquad u^{\mathsf T}L_s=\lambda' u^{\mathsf T}.
+\]
+Le calcul de $u^{\mathsf T}L_sw$ de deux façons donne $\lambda=\lambda'$,
+car $u^{\mathsf T}w>0$.
+
+Soit $J$ l'ensemble des éléments sans partenaire à gauche et
+$G=\mathcal B\setminus J$, qui contient $1$. L'espace engendré par $J$
+est un idéal à gauche : si $z\in J$, $y\in\mathcal B$ et si un facteur
+$v$ de $yz$ avait $N_{av}^1>0$, alors $1$ apparaîtrait dans $(ay)z$, et un
+facteur $a'$ de $ay$ serait un partenaire à gauche de $z$. Dans l'ordre
+$(J,G)$,
+\[
+ L_s=\begin{pmatrix}A&B\\0&D\end{pmatrix}.
+\]
+L'identité pour $u$ donne $u_J^{\mathsf T}A=\lambda u_J^{\mathsf T}$ ;
+celle pour $w$ donne $Aw_J+Bw_G=\lambda w_J$. En multipliant la seconde
+par $u_J^{\mathsf T}$, on obtient
+\[
+ u_J^{\mathsf T}Bw_G=0.
+\]
+Si $J\ne\varnothing$, c'est impossible : $u_J$ et $w_G$ sont strictement
+positifs, $B\ge0$, et la colonne de $B$ indexée par $1\in G$ est non
+nulle puisque $L_s(1)=s$ a toutes ses coordonnées égales à un. Donc
+$J=\varnothing$. L'énoncé à droite s'obtient dans l'anneau opposé.
+\end{proof}
+
+Un premier argument, par comparaison des rayons spectraux de $A$ et $D$,
+est remplacé par ce calcul qui utilise les deux vecteurs de Perron.
+
+\begin{corollary}[Non-négligeabilité bilatère]
+\label{RP:twosided}
+Sous (S), si tout simple $B$ vérifie $\one\mid X\otimes B\otimes Y$
+pour des objets $X,Y$, alors $\mathcal C$ est rigide.
+\end{corollary}
+
+\begin{proof}
+En décomposant $X$ et $Y$, on obtient des simples $x,y$ avec
+$\one\mid xBy$, ce qui est l'hypothèse du lemme~\ref{RP:pf} dans
+$K_0(\mathcal C)$. Ce lemme donne un partenaire à gauche pour chaque
+simple, et le théorème~\ref{RM:additive} s'applique.
+\end{proof}
+
+\subsection{L'idéal négligeable et la rigidité ponctuelle}
+
+Un simple $B$ est \emph{négligeable} si $\one\nmid X\otimes B\otimes Y$
+pour tous objets $X,Y$. Soit $N\subseteq\mathcal B$ l'ensemble des
+classes négligeables et $\mathcal N\subseteq\mathcal C$ la sous-catégorie
+pleine des objets dont tous les facteurs simples sont dans $N$.
+
+\begin{lemma}\label{RP:ideal}
+$\mathcal N$ est stable par sommes finies, rétractes et produit
+tensoriel à gauche ou à droite par un objet quelconque.
+\end{lemma}
+
+\begin{proof}
+Les sommes et les rétractes sont clairs. Soient $b\in N$ et $Z,Z'$ des
+objets. Si un facteur simple $u$ de $ZbZ'$ vérifiait $\one\mid XuY$,
+alors $\one\mid(XZ)\,b\,(Z'Y)$, et $b$ ne serait pas négligeable.
+\end{proof}
+
+Notons $\mathcal J(X,Y)\subseteq\Hom(X,Y)$ l'ensemble des morphismes
+qui se factorisent par un objet de $\mathcal N$.
+
+\begin{lemma}\label{RP:quotient}
+$\mathcal J$ est un idéal monoïdal bilatère, et le quotient
+$\overline{\mathcal C}=\mathcal C/\mathcal J$ satisfait (S). Ses simples
+sont les classes de $\mathcal B\setminus N$. De plus:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathcal J(X,Y)=0$ dès que $X$ ou $Y$ n'a aucun facteur simple
+dans $N$, en particulier si $X=\one$ ou $Y=\one$;
+\item tout simple de $\overline{\mathcal C}$ vérifie l'hypothèse du
+corollaire~\ref{RP:twosided} dans $\overline{\mathcal C}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\mathcal J$ est stable par addition, en factorisant par
+$n_1\oplus n_2$, et par composition des deux côtés. Si $f=f_2f_1$ se
+factorise par $n\in\mathcal N$ et si $h$ est quelconque, alors
+$f\otimes h=(f_2\otimes\id)(\id_n\otimes h)(f_1\otimes\id)$ se factorise
+par $n\otimes(\cdot)$, qui est dans $\mathcal N$ par le
+lemme~\ref{RP:ideal}. Le quotient est donc additif monoïdal, avec les
+images des associateurs et des contraintes d'unité.
+
+(a) Supposons $X\to n\to Y$ non nul, avec $n\in\mathcal N$ et $X$ sans
+facteur dans $N$. Une composante $x\to n\to y$ entre facteurs simples
+$x\mid X$, $y\mid Y$ est non nulle, donc un isomorphisme $x\cong y$, et
+$x$ est un rétracte de $n$ : $x\in N$, contradiction. Le cas de $Y$ est
+identique. L'unité n'est pas négligeable puisque $\one\mid\one\one\one$.
+
+Les simples de $N$ deviennent nuls dans $\overline{\mathcal C}$, car
+$\id_b\in\mathcal J$. Par (a), les morphismes entre classes hors de $N$
+sont inchangés. Tout objet de $\overline{\mathcal C}$ est donc une somme
+finie de simples de $\mathcal B\setminus N$, avec les mêmes corps gauches,
+et l'unité reste simple.
+
+(b) Pour $b\notin N$, prenons $\one\mid XbY$ dans $\mathcal C$.
+L'inclusion et la rétraction restent inverses modulo $\mathcal J$, qui
+est nul sur $\End(\one)$ par (a).
+\end{proof}
+
+\begin{theorem}[Rigidité ponctuelle]
+\label{RP:pointwise}
+Sous (S), un simple $B$ est rigide dès que $\one\mid X\otimes B\otimes Y$
+pour des objets $X,Y$. En particulier, tout simple ayant un partenaire
+faible d'un seul côté est rigide, sans hypothèse sur les autres simples.
+\end{theorem}
+
+\begin{proof}
+Par le lemme~\ref{RP:quotient} et le corollaire~\ref{RP:twosided},
+$\overline{\mathcal C}$ est rigide. Soit $(L,\bar e,\bar c)$ un dual à
+gauche de $B$ dans $\overline{\mathcal C}$. Quitte à remplacer $L$ par
+sa partie hors de $N$, isomorphe dans $\overline{\mathcal C}$, on peut
+supposer que $L$ n'a aucun facteur dans $N$. Par le
+lemme~\ref{RP:quotient}(a),
+\[
+ \Hom_{\overline{\mathcal C}}(L\otimes B,\one)=\Hom_{\mathcal C}(L\otimes B,\one),
+ \qquad
+ \Hom_{\overline{\mathcal C}}(\one,B\otimes L)=\Hom_{\mathcal C}(\one,B\otimes L),
+\]
+de sorte que $\bar e,\bar c$ sont de vrais morphismes $e,c$ de
+$\mathcal C$. Les défauts des serpents
+$(B\otimes e)(c\otimes B)-\id_B$ et $(e\otimes L)(L\otimes c)-\id_L$
+sont dans $\mathcal J(B,B)$ et $\mathcal J(L,L)$, qui sont nuls par (a).
+Le dual à droite s'obtient de la même manière.
+\end{proof}
+
+\begin{theorem}[Structure des catégories monoïdales semi-simples finies]
+\label{RP:structure}
+Sous (S), pour un simple $B$, les conditions suivantes sont
+équivalentes :
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $B$ est rigide;
+\item $\one\mid A\otimes B$ pour un objet $A$;
+\item $\one\mid B\otimes A'$ pour un objet $A'$;
+\item $\one\mid X\otimes B\otimes Y$ pour des objets $X,Y$.
+\end{enumerate}
+En conséquence:
+\begin{itemize}
+\item la sous-catégorie pleine $\mathcal C_{\mathrm{rig}}$ des objets
+sans facteur dans $N$ est une sous-catégorie monoïdale rigide, stable
+par produit tensoriel, sommes et rétractes;
+\item $\mathcal N$ est un idéal tensoriel bilatère, et tout objet de
+$\mathcal C$ s'écrit, de façon unique à isomorphisme près, $R\oplus n$
+avec $R\in\mathcal C_{\mathrm{rig}}$ et $n\in\mathcal N$;
+\item le composé $\mathcal C_{\mathrm{rig}}\hookrightarrow\mathcal C
+\to\mathcal C/\mathcal J$ est une équivalence monoïdale.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii),(iii): si $(L,e,c)$ est un dual à gauche et si
+$e=0$, le serpent sur $B$ est nul, alors que $B\ne0$. Donc
+$e:LB\to\one$ est non nul, et il se scinde car $\one$ est simple. De
+même pour le dual à droite. (ii) ou (iii) implique (iv) trivialement, et
+(iv)$\Rightarrow$(i) est le théorème~\ref{RP:pointwise}.
+
+$\mathcal C_{\mathrm{rig}}$ est stable par produit tensoriel car un
+produit d'objets rigides est rigide (lemme~\ref{rigU:retracts}), et un
+facteur d'un objet rigide est rigide, donc hors de $N$ par
+(i)$\Rightarrow$(iv). La décomposition $R\oplus n$ est le scindage
+isotypique. Le composé est pleinement fidèle par le
+lemme~\ref{RP:quotient}(a), essentiellement surjectif car tout objet est
+isomorphe dans $\overline{\mathcal C}$ à sa partie hors de $N$, et
+strictement monoïdal car $\mathcal C_{\mathrm{rig}}$ est stable par
+produit tensoriel.
+\end{proof}
+
+\begin{remark}[Décomposition additive, non monoïdale]
+L'équivalence $\mathcal C\simeq\mathcal C_{\mathrm{rig}}\times\mathcal N$
+donnée par le théorème~\ref{RP:structure} est additive. Elle n'est pas en
+général un produit de catégories monoïdales : les produits mixtes
+$R\otimes n$ et $n\otimes R$ peuvent être non nuls, même s'ils sont
+toujours dans $\mathcal N$.
+\end{remark}
+
+\begin{proposition}[L'idéal négligeable est le plus grand idéal propre]
+\label{RP:maximal}
+Sous (S), tout idéal tensoriel propre $\mathcal I$ de morphismes de
+$\mathcal C$ est contenu dans $\mathcal J$. Ainsi $\mathcal J$ est
+l'unique idéal tensoriel propre maximal, et $\mathcal C_{\mathrm{rig}}$
+est équivalente au quotient par cet idéal.
+\end{proposition}
+
+\begin{proof}
+Soit $f\in\mathcal I$. Par semi-simplicité, $f$ se décompose en
+composantes entre facteurs simples, nulles entre simples non isomorphes.
+Si toutes les composantes non nulles portent sur des simples de $N$,
+alors $f$ se factorise par un objet de $\mathcal N$ et $f\in\mathcal J$.
+Sinon, une composante $B\to B$ non nulle, avec $B\notin N$, est
+inversible dans le corps gauche $\End(B)$. En composant avec
+l'inclusion et la projection de $B$, puis avec l'inverse de cette
+composante, on obtient $\id_B\in\mathcal I$. Choisissons $A,C$ avec
+$\one\mid ABC$. En tensorisant $\id_B$ par $\id_A$ et $\id_C$ puis en
+composant avec l'inclusion et la projection de l'unité, on obtient
+$\id_\one\in\mathcal I$, puis $\id_Z=\id_\one\otimes\id_Z\in\mathcal I$
+pour tout objet $Z$ : $\mathcal I$ n'est pas propre. Enfin $\mathcal J$
+est propre puisque $\mathcal J(\one,\one)=0$.
+\end{proof}
+
+La maximalité n'utilise pas la finitude; celle-ci sert seulement à
+identifier le quotient comme une catégorie rigide.
+
+\begin{remark}[Vérifications et terminologie]
+Pour $\mathrm{Vec}_M$, avec $M$ un monoïde fini à zéro absorbant,
+$N=\{\delta_m: m\text{ non inversible}\}$ et
+$\mathcal C_{\mathrm{rig}}=\mathrm{Vec}_{M^\times}$, ce qui est conforme
+au théorème puisque les monoïdes finis sont finis au sens de Dedekind.
+
+La partie non négligeable de $K_0(\mathcal C)$ est un $\mathbb Z_+$-anneau
+muni d'une dualité et des adjonctions catégoriques. Elle n'est pas
+toujours un anneau de fusion au sens usuel lorsque les corps gauches
+d'endomorphismes sont non triviaux. Pour
+$\mathcal C=\operatorname{Rep}_{\mathbb R}(C_3)$, les simples sont la
+représentation triviale $\one$ et la représentation irréductible réelle
+$V$ de dimension deux, avec $V^*\cong V$, $\End(V)\cong\mathbb C$ et
+\[
+ V\otimes V\cong\one^{\oplus2}\oplus V.
+\]
+Ainsi $N_{VV^*}^{\one}=2$ et non $1$, alors que cette catégorie est
+rigide et satisfait (S). Sous une hypothèse supplémentaire de
+semi-simplicité déployée, on retrouve un anneau de fusion au sens usuel.
+\end{remark}
+
+\begin{remark}[Rôle des hypothèses et limites]
+La finitude ne peut pas être supprimée : la catégorie linéarisée des
+cristaux $\operatorname{Crys}(SL_2)$ d'Etingof--Penneys~\cite{EP} est
+semi-simple à unité simple, tous ses simples sont non négligeables, et
+elle n'est pas rigide. La semi-simplicité est utilisée dans le lemme
+d'annulation des chevauchements et dans le lemme~\ref{RP:quotient}(a),
+par le scindage des morphismes non nuls issus d'un simple; cela ne montre
+pas que l'énoncé devient faux sans elle. Le cas d'une unité décomposable
+est traité séparément par la formulation par blocs; nous ne prétendons
+pas que l'hypothèse d'unité simple soit indispensable à toute
+formulation. La version non semi-simple reste ouverte : catégorie
+abélienne finie, produit exact, unité simple, tout simple non
+négligeable. Les représentations de bigèbres de dimension finie qui ne
+sont pas de Hopf sont la famille naturelle à examiner; les bigèbres de
+monoïdes $kM$ sont exclues, car si $M$ n'est pas un groupe le caractère
+qui annule tous les éléments non inversibles est un simple négligeable.
+\end{remark}
+
+En combinant le lemme~\ref{RP:pf} avec le lemme~\ref{rigU:regular}, on
+voit de plus que, sous l'hypothèse de partenaires bilatères, tout simple
+revient à l'unité par ses propres puissances tensorielles.
+
+\subsection{Bicatégories : un contre-exemple et l'énoncé correct}
+
+Les 1-morphismes se composent de gauche à droite, comme à la
+section~\ref{RM:section}. L'énoncé « un simple $X:i\to j$ est rigide si
+et seulement si $\one_k\mid AXB$ pour un objet $k$ » est faux, de même
+que sa version unilatère pour les 1-morphismes entre objets distincts.
+
+\begin{proposition}[Un contre-exemple par scindage d'idempotents]
+\label{RP:counterexample}
+Soit $M=\{1,e\}$ avec $e^2=e$, et soit $\mathcal D$ la 2-catégorie
+$k$-linéaire ayant pour objets les idempotents $i:=1$ et $k:=e$, pour
+catégories $\mathcal D(f,f')=\mathrm{Vec}_{fMf'}$ les espaces gradués par
+$fMf'$, pour composition horizontale celle induite par le produit de $M$,
+avec associateurs triviaux, et pour identités $\one_f=\delta_f$. Alors :
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathcal D$ satisfait toutes les hypothèses locales du
+théorème~\ref{RM:bicategory} (semi-simplicité locale, biadditivité,
+identités simples, nombre fini de simples partout), sauf (M3);
+\item $X=\delta_e\in\mathcal D(i,i)$ vérifie $\one_k\mid AXB$ avec
+$A=\delta_e:k\to i$ et $B=\delta_e:i\to k$, mais $X$ n'est pas rigide;
+\item $A$ a un partenaire faible à droite, et même $AB=\one_k$, mais
+$A$ n'a d'adjoint d'aucun côté.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On a $eMe=\{e\}$, $eM=Me=\{e\}$ et $M=\{1,e\}$, d'où
+\[
+ \mathcal D(k,k)=\mathcal D(k,i)=\mathcal D(i,k)=\mathrm{Vec},
+ \qquad \mathcal D(i,i)=\mathrm{Vec}_{\{1,e\}},
+\]
+et toutes les identités sont simples, ce qui donne (a). Comme
+$AXB=\delta_{eee}=\delta_e=\one_k$, la première moitié de (b) est vraie.
+Un adjoint de $X$ est dans $\mathcal D(i,i)$, et
+$\delta_m\delta_e=\delta_e\ne\delta_1$ pour tout $m$. Donc
+$\Hom(\delta_m\delta_e,\one_i)=0=\Hom(\one_i,\delta_e\delta_m)$ : toute
+unité ou counité candidate est nulle, et aucun serpent ne peut être
+l'identité.
+
+Pour (c), $AB=\delta_e=\one_k$ mais $BA=\delta_e\ne\one_i$. Un adjoint de
+$A$ est nécessairement $B$, seul simple $i\to k$, et dans chaque
+orientation l'une des deux structures est un morphisme entre $\one_i$ et
+$BA=\delta_e$, donc nulle.
+\end{proof}
+
+L'hypothèse (M3) pour les catégories d'endomorphismes ne peut donc pas
+être affaiblie. Dans l'exemple, $\mathcal D(k,k)$ est rigide et les deux
+simples hors diagonale ont des partenaires faibles unilatères ; l'échec
+vient entièrement du simple négligeable $\delta_e$ de $\mathcal D(i,i)$.
+Le théorème~\ref{RM:bicategory} n'est pas touché, puisque son hypothèse
+(M3) échoue pour $\delta_e$. Il en va de même de la conjecture de
+Kuperberg, qui suppose des partenaires faibles pour tous les
+1-morphismes.
+
+Un simple $u\in\mathcal D(i,i)$ est \emph{localement non négligeable}
+si $\one_i\mid aub$ pour des $a,b\in\mathcal D(i,i)$.
+
+\begin{proposition}[Critère ponctuel bicatégorique]
+\label{RP:bicat-criterion}
+Supposons les hypothèses locales de la section~\ref{RM:section}, avec
+$\mathcal D(i,i)$ et $\mathcal D(j,j)$ ayant un nombre fini de simples.
+Un simple $X:i\to j$ est rigide si et seulement s'il existe
+$Y:j\to i$ tel que $\one_i\mid XY$ et que tout facteur simple de
+$XY\in\mathcal D(i,i)$ et de $YX\in\mathcal D(j,j)$ soit localement non
+négligeable.
+\end{proposition}
+
+\begin{proof}
+($\Leftarrow$) Par le théorème~\ref{RP:pointwise} appliqué dans
+$\mathcal D(i,i)$ et $\mathcal D(j,j)$, les objets $XY$ et $YX$ y sont
+rigides. Comme $\one_i\mid XY$, la remarque~\ref{RM:nonzero} donne
+$YXY\ne0$, et le lemme~\ref{RM:propagation} produit les deux adjoints de
+$X$.
+
+($\Rightarrow$) Prenons pour $Y$ un adjoint $X^\vee$ de $X$. Alors $XY$
+et $YX$ sont rigides, les composés de 1-morphismes rigides étant rigides
+par la version bicatégorique du lemme~\ref{rigU:retracts}, avec les mêmes
+formules. Leurs facteurs simples sont donc rigides, et localement non
+négligeables par le théorème~\ref{RP:structure}. Enfin
+$\one_i\mid XX^\vee$, car l'unité $\one_i\to XX^\vee$ est non nulle,
+sinon un serpent s'annule, et $\one_i$ est simple.
+\end{proof}
+
+\begin{lemma}[Serpents à deux extrémités]
+\label{RP:two-ended-snakes}
+Soit $X:i\to j$ simple, avec des rétractions
+\[
+ \one_i\xrightarrow{\ \iota\ }XY_0\xrightarrow{\ \pi\ }\one_i,
+ \qquad
+ \one_j\xrightarrow{\ \iota'\ }P_0X\xrightarrow{\ \pi'\ }\one_j,
+\]
+où $Y_0,P_0:j\to i$ sont simples. Posons
+\[
+ \varphi=(\pi'\otimes Y_0)(P_0\otimes\iota):P_0\to Y_0,\qquad
+ \psi=(P_0\otimes\pi)(\iota'\otimes Y_0):Y_0\to P_0.
+\]
+Si $\varphi\ne0$, $X$ possède la première orientation de dualité, avec
+dual $P_0\cong Y_0$. Si $\psi\ne0$, il possède la seconde. Si les deux
+sont non nuls, $X$ est rigide.
+\end{lemma}
+
+\begin{proof}
+Si $\varphi\ne0$, c'est un isomorphisme entre simples. Posons
+$e=\pi':P_0X\to\one_j$ et $c=(X\otimes\varphi^{-1})\iota:\one_i\to XP_0$.
+La loi d'échange donne
+\[
+ (e\otimes P_0)(P_0\otimes c)
+ =(\pi'\otimes P_0)(P_0X\otimes\varphi^{-1})(P_0\otimes\iota)
+ =\varphi^{-1}(\pi'\otimes Y_0)(P_0\otimes\iota)=\id_{P_0}.
+\]
+Le serpent sur $P_0$ est l'identité, et le lemme~\ref{RM:snake} donne le
+serpent sur $X$. Le cas de $\psi$ est le calcul miroir dans la bicatégorie
+renversée, avec $e^{\mathrm d}=\pi$ et
+$c^{\mathrm d}=(\psi^{-1}\otimes X)\iota'$.
+\end{proof}
+
+Le morphisme $\varphi$ a exactement la forme du composé de chevauchement
+du lemme~\ref{rigI:overlap-left}, avec $R=\one_j$ et $S=\one_i$. Plutôt
+que de prolonger le comptage par projecteurs d'intervalles, on peut
+passer au quotient par l'idéal négligeable de la bicatégorie restreinte
+aux deux extrémités.
+
+\begin{theorem}[Rigidité à deux extrémités]
+\label{RP:two-ended}
+Supposons les hypothèses locales de la section~\ref{RM:section}, avec
+$\one_i,\one_j$ simples et $\mathcal D(i,i)$, $\mathcal D(j,j)$ ayant
+un nombre fini de classes de simples. Un simple $X:i\to j$ est rigide
+si et seulement s'il existe $Y,P:j\to i$ tels que
+\[
+ \one_i\mid XY,\qquad \one_j\mid PX.
+\]
+Aucune finitude n'est demandée pour les simples hors diagonale.
+\end{theorem}
+
+\begin{proof}
+Si $X$ est rigide, ses deux adjoints conviennent, comme dans la
+proposition~\ref{RP:bicat-criterion}. Réciproquement, soit $\mathcal E$
+la sous-bicatégorie pleine sur les objets $i,j$. Un simple $b:a\to a'$
+de $\mathcal E$ est dit négligeable si $\one_k\nmid UbV$ pour tout
+$k\in\{i,j\}$ et tous $U:k\to a$, $V:a'\to k$. Comme au
+lemme~\ref{RP:ideal}, les objets dont tous les facteurs simples sont
+négligeables sont stables par composition horizontale avec un
+1-morphisme quelconque, par sommes finies et par rétractes. Les
+2-morphismes qui se factorisent par de tels objets forment un idéal
+bilatère $\mathcal J$, stable par composition verticale et horizontale.
+
+\emph{Sur la diagonale, négligeabilité locale et globale coïncident.}
+Soit $n:i\to i$ simple, localement négligeable dans $\mathcal D(i,i)$. S'il
+n'était pas négligeable dans $\mathcal E$, il existerait $A:j\to i$ et
+$B:i\to j$ avec $\one_j\mid AnB$. En composant à gauche par $X$ et à
+droite par $Y$, on obtient $XY\mid X(AnB)Y$, puis, puisque
+$\one_i\mid XY$,
+\[
+ \one_i\mid(XA)\,n\,(BY),
+\]
+avec $XA,BY\in\mathcal D(i,i)$ : contradiction. Pour $n:j\to j$
+localement négligeable et $\one_i\mid AnB$ avec $A:i\to j$, $B:j\to i$,
+on compose par $P$ à gauche et par $X$ à droite et l'on utilise
+$\one_j\mid PX$ : $\one_j\mid(PA)\,n\,(BX)$, contradiction.
+
+\emph{Le quotient.} Soit $\overline{\mathcal E}=\mathcal E/\mathcal J$.
+La composition horizontale y descend, les catégories locales restent
+semi-simples comme au lemme~\ref{RP:quotient}, et les identités restent
+simples. Par l'étape précédente, la restriction de $\mathcal J$ à
+$\mathcal D(i,i)$ est l'idéal négligeable local, et le
+théorème~\ref{RP:structure} donne
+$\overline{\mathcal E}(i,i)\simeq\mathcal D(i,i)_{\mathrm{rig}}$, qui est
+rigide ; de même pour $j$.
+
+\emph{Propagation.} $X$ n'est pas négligeable puisque $\one_i\mid XY$ ;
+son image $\overline X$ est donc un simple non nul, et la rétraction
+$\one_i\mid XY$ subsiste dans $\overline{\mathcal E}$, car $\mathcal J$
+est nul sur $\End(\one_i)$. Les objets $\overline X\,\overline Y$ et
+$\overline Y\,\overline X$ sont rigides, puisqu'ils vivent dans des
+catégories d'endomorphismes rigides, et la
+remarque~\ref{RM:nonzero} donne
+$\overline Y\,\overline X\,\overline Y\ne0$. Le
+lemme~\ref{RM:propagation} fournit les deux adjoints de $\overline X$
+dans $\overline{\mathcal E}$.
+
+\emph{Relèvement.} Soit $L$ un dual à gauche de $\overline X$, choisi
+sans facteur négligeable. Les morphismes $\Hom(LX,\one_j)$ et
+$\Hom(\one_i,XL)$ ne sont pas modifiés par le quotient, car
+$\mathcal J$ est nul sur les morphismes vers $\one_j$ ou issus de
+$\one_i$. L'évaluation et la coévaluation sont donc de vrais
+2-morphismes de $\mathcal E$. Les défauts des deux identités
+triangulaires sont dans $\mathcal J(L,L)$ et $\mathcal J(X,X)$, nuls car
+ni $L$ ni $X$ n'a de facteur négligeable. Les identités triangulaires
+valent donc dans $\mathcal D$. L'autre adjoint se relève de la même
+manière, et $X$ est rigide.
+\end{proof}
+
+La proposition~\ref{RP:counterexample} montre qu'aucune des deux
+extrémités ne suffit seule. Dans la bicatégorie de scindage
+d'idempotents d'un monoïde fini, l'énoncé se vérifie directement :
+$xy=f$ et $px=f'$ imposent $p=pf=pxy=f'y=y$, et $x$ est un isomorphisme
+entre idempotents équivalents au sens de Green. La démonstration du
+théorème~\ref{RP:two-ended} et la proposition~\ref{RP:maximal} sont des
+déductions récentes ; elles demandent un contrôle indépendant avant
+toute publication.
+
 \section{Rigidité et projecteurs d'intervalles}
 Le lemme~\ref{rigI:mixed-block} ramène le recouvrement de deux intervalles au secteur rigide de leur intersection. La construction proposée au chapitre~\ref{chap:rigidity-supplement} utilise cette réduction et une récurrence globale, non la commutation de projecteurs arbitraires. Il reste à examiner indépendamment la chaîne catégorique, la dualité unilatérale et les hypothèses de finitude. Les questions d'Etingof--Penneys et de Kuperberg ne sont pas présentées ici comme acquises. Les exemples infinis interdisent une généralisation sans condition de croissance.
 
