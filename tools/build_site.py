@@ -8,7 +8,7 @@ Needs pandoc on the PATH (or $PANDOC) and pypdf. The .aux and .pdf come from a
 pdflatex run on the same source: they give every number (theorems, sections,
 equations, citations) and the PDF page of each statement.
 """
-import argparse, html, json, os, re, shutil, subprocess, sys
+import argparse, html, json, os, re, shutil, subprocess, sys, unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -457,12 +457,16 @@ def page(title, body, nav):
                .replace("{{repo}}", REPO))
 
 
+ACCENTS = {"'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308", "c": "\u0327", "~": "\u0303"}
+
+
 def tex_inline(s):
     """Tiny TeX-to-text for titles in menus."""
+    # accents first: \'e, \'{e}, \`{a}, \^o, \"i, \c{c}, \c c
+    s = re.sub(r"\\([`'^\"~])\s*\{?([A-Za-z])\}?|\\c\s*\{?([A-Za-z])\}?",
+               lambda m: unicodedata.normalize("NFC", (m[2] + ACCENTS[m[1]]) if m[1] else (m[3] + ACCENTS["c"])), s)
+    s = s.replace("\\oe{}", "œ").replace("\\oe ", "œ").replace("\\oe", "œ")
     s = s.replace("---", "—").replace("--", "–").replace("~", "\u00a0").replace("'", "’")
-    s = re.sub(r"\\'e", "é", s); s = re.sub(r"\\`e", "è", s); s = re.sub(r"\\`a", "à", s)
-    s = re.sub(r"\\\^o", "ô", s); s = re.sub(r"\\\^e", "ê", s); s = re.sub(r"\\\^i", "î", s)
-    s = re.sub(r"\\\^u", "û", s); s = re.sub(r"\\'E", "É", s)
     return s
 
 
