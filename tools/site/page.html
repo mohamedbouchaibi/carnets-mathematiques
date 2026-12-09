@@ -3,33 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}} · Carnets mathématiques</title>
+<title>{{title}}</title>
 <link rel="stylesheet" href="style.css">
-<script>
-window.MathJax = {
-  tex: { tags: 'none', packages: {'[+]': ['html']} },
-  loader: { load: ['[tex]/html'] },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
-  chtml: { scale: 1.0, matchFontHeight: false }
-};
-</script>
+<script>window.MathJax = { tex: { packages: {'[+]': ['html']} }, loader: { load: ['[tex]/html'] } };</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
-<script defer src="site.js"></script>
 </head>
-<body class="{{class}}">
-<header class="top">
-  <a class="brand" href="index.html">Carnets mathématiques</a>
-  <nav class="links">
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu">sommaire</button>
-    <a href="enonces.html">énoncés</a>
-    <a href="carnet.pdf">pdf</a>
-    <a href="{{repo}}">github</a>
-  </nav>
-</header>
-<aside id="menu" class="menu">{{nav}}</aside>
-<div class="layout">
-  <main>{{body}}{{prevnext}}</main>
-  <aside class="toc">{{toc}}</aside>
-</div>
+<body>
+<p class="top"><a href="index.html">Carnets mathématiques</a> · <a href="enonces.html">énoncés</a> · <a href="carnet.pdf">pdf</a> · <a href="{{repo}}">source</a></p>
+{{nav}}
+{{body}}
+{{nav}}
 </body>
 </html>

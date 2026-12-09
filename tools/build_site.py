@@ -12,7 +12,7 @@ import argparse, html, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = "https://github.com/mrb-eel/carnets-mathematiques"
+REPO = "https://github.com/mohamedbouchaibi/carnets-mathematiques"
 
 ENVS = {"theorem": "Théorème", "proposition": "Proposition", "lemma": "Lemme",
         "corollary": "Corollaire", "conjecture": "Conjecture", "definition": "Définition",
@@ -355,7 +355,6 @@ class Rewriter:
             if title:
                 head += f" ({title})"
             head = "ZZH " + head + ". ZZEH"
-            style = "plain" if env in ITALIC else "upright"
             out.append(f"\\begin{{thm}}ZZSTMT{idx}ZZ {head} {inner}\\end{{thm}}")
             i = e + len(end_tag)
         return "".join(out)
@@ -429,7 +428,7 @@ def post(htm, rw):
         st = rw.statements[int(m[1])]
         cls = "statement " + st["env"] + (" italic" if st["env"] in ITALIC else "")
         pg = st.get("pdf")
-        link = (f'<a class="pdfpage" href="carnet.pdf#page={pg}" title="ouvrir dans le PDF">p.\u00a0{st["page"]}</a>'
+        link = (f'<a class="pdfpage" href="carnet.pdf#page={pg}">p.\u00a0{st["page"]}</a>'
                 if pg else "")
         extra = "".join(f'<span id="{html.escape(l)}"></span>' for l in st["labels"][1:])
         return f'<div class="{cls}" id="{html.escape(st["id"])}">{link}{extra}<p>'
@@ -450,18 +449,11 @@ def post(htm, rw):
 
 # ---------------------------------------------------------------- templates
 
-def page(title, body, nav, toc_html="", prevnext=("", ""), cls=""):
+def page(title, body, nav):
     tpl = (HERE / "site" / "page.html").read_text(encoding="utf-8")
-    prev, nxt = prevnext
-    pn = ""
-    if prev or nxt:
-        pn = f'<nav class="prevnext">{prev}{nxt}</nav>'
     return (tpl.replace("{{title}}", html.escape(title))
-               .replace("{{nav}}", nav)
-               .replace("{{toc}}", toc_html)
                .replace("{{body}}", body)
-               .replace("{{prevnext}}", pn)
-               .replace("{{class}}", cls)
+               .replace("{{nav}}", nav)
                .replace("{{repo}}", REPO))
 
 
@@ -609,46 +601,11 @@ def main():
     for st in rw.statements:
         st.setdefault("title", "")
 
-    # pull the rendered statement bodies back out of the chapter pages
-    for p in pages:
-        if p["kind"] != "chapter":
-            continue
-        for m in re.finditer(r'<div class="statement[^"]*" id="([^"]+)">(.*?)</div>\s*(?=<|$)', p["html"], re.S):
-            pass
-    bodies = {}
-    for p in pages:
-        if p["kind"] == "chapter":
-            for st in [s for s in rw.statements if s["page_name"] == p["file"]]:
-                i = p["html"].find(f'id="{html.escape(st["id"])}"')
-                j = p["html"].rfind("<div", 0, i)
-                depth, k = 0, j
-                while True:
-                    o = p["html"].find("<div", k + 1)
-                    c = p["html"].find("</div>", k + 1)
-                    if o != -1 and o < c:
-                        depth += 1
-                        k = o
-                    else:
-                        if depth == 0:
-                            bodies[st["idx"]] = p["html"][j:c + 6]
-                            break
-                        depth -= 1
-                        k = c
-
-    # ---- navigation
+    # ---- pages
     reading = [p for p in pages if "file" in p]
-    nav_items = []
-    for p in pages:
-        if p["kind"] == "book":
-            nav_items.append(f'<li class="book"><a href="{p["file"]}">Livre {roman(p["n"])} · {html.escape(tex_inline(p["title"]))}</a></li>')
-        elif p["kind"] == "chapter":
-            label = f'{p["num"]}. ' if p["num"].isdigit() else f'{p["num"]}. '
-            nav_items.append(f'<li><a href="{p["file"]}">{label}{html.escape(tex_inline(p["title"]))}</a></li>')
-        elif p["kind"] == "appendix-mark":
-            nav_items.append('<li class="book">Annexes</li>')
-        elif p["kind"] in ("front", "bib"):
-            nav_items.append(f'<li class="front"><a href="{p["file"]}">{html.escape(tex_inline(p["title"]))}</a></li>')
-    nav = "<ol>" + "".join(nav_items) + "</ol>"
+
+    def chap_li(q):
+        return f'<li><a href="{q["file"]}">{q["num"]}. {html.escape(tex_inline(q["title"]))}</a></li>'
 
     def link(p, rel):
         if not p:
@@ -658,97 +615,73 @@ def main():
             t = f'{p["num"]}. {t}'
         elif p["kind"] == "book":
             t = f'Livre {roman(p["n"])}'
-        arrow = "← " if rel == "prev" else ""
-        tail = " →" if rel == "next" else ""
-        return f'<a class="{rel}" href="{p["file"]}">{arrow}{html.escape(t)}{tail}</a>'
+        t = ("← " + t) if rel == "prev" else (t + " →")
+        return f'<a class="{rel}" href="{p["file"]}">{html.escape(t)}</a>'
 
     for i, p in enumerate(reading):
         prev = reading[i - 1] if i else None
         nxt = reading[i + 1] if i + 1 < len(reading) else None
         if p["kind"] == "book":
             chs = [q for q in pages if q.get("book") == p["n"] and q["kind"] == "chapter"]
-            li = "".join(f'<li><a href="{q["file"]}">{q["num"]}. {html.escape(tex_inline(q["title"]))}</a></li>' for q in chs)
-            body = (f'<header class="book-head"><p class="kicker">Livre {roman(p["n"])}</p>'
-                    f'<h1>{html.escape(tex_inline(p["title"]))}</h1>'
-                    f'<p class="epigraph">{html.escape(tex_inline(p["epigraph"]))}</p></header>'
-                    f'<ol class="chapters">{li}</ol>')
-            title = f'Livre {roman(p["n"])} — {tex_inline(p["title"])}'
-            toc = ""
+            title = f'Livre {roman(p["n"])} : {tex_inline(p["title"])}'
+            body = (f'<h1>{html.escape(title)}</h1>'
+                    f'<p><i>{html.escape(tex_inline(p["epigraph"]))}</i></p>'
+                    f'<ul>{"".join(chap_li(q) for q in chs)}</ul>')
         else:
             title = tex_inline(p["title"])
             if p["kind"] == "chapter":
-                kicker = f'Chapitre {p["num"]}' if p["num"].isdigit() else f'Annexe {p["num"]}'
-                head = f'<header class="chapter-head"><p class="kicker">{kicker}</p><h1>{html.escape(title)}</h1></header>'
-                toc = "".join(f'<li><a href="#sec-{n}">{n}\u2003{html.escape(tex_inline(t))}</a></li>' for n, t in p["sections"])
-                toc = f'<ol>{toc}</ol>' if toc else ""
+                word = "Chapitre" if p["num"].isdigit() else "Annexe"
+                body = f'<h1>{word} {p["num"]}. {html.escape(title)}</h1>' + p["html"]
                 title = f'{p["num"]}. {title}'
             else:
-                head = f'<header class="chapter-head"><h1>{html.escape(title)}</h1></header>'
-                toc = ""
-            body = head + p["html"]
+                body = f'<h1>{html.escape(title)}</h1>' + p["html"]
             # numbered sections: keep pandoc's id (it may be a \\label), add a sec-N anchor
             body = re.sub(r'<(h[23])( id="[^"]*")?>ZZSEC([0-9A-B.]+)ZZ\s*',
-                          lambda m: f'<{m[1]}{m[2] or ""}><span class="anchor" id="sec-{m[3]}"></span>'
-                                    f'<span class="secnum">{m[3]}</span> ', body)
+                          lambda m: f'<{m[1]}{m[2] or ""}><a id="sec-{m[3]}"></a>{m[3]} ', body)
             assert "ZZSEC" not in body, p["file"]
-        (out / p["file"]).write_text(page(title, body, nav, toc, (link(prev, "prev"), link(nxt, "next"))), encoding="utf-8")
+        nav = f'<p class="prevnext">{link(prev, "prev")} {link(nxt, "next")}</p>'
+        (out / p["file"]).write_text(page(title, body, nav), encoding="utf-8")
 
     # ---- statements index
-    data = []
-    for st in rw.statements:
-        plain_title = re.sub(r"<[^>]+>", "", st["title"])
-        tag = "counter" if (COUNTER.search(plain_title) or st["num"] == "7.1") else ""
-        if st["env"] in ("question", "conjecture"):
-            tag = "open"
-        data.append(dict(n=st["num"], k=st["kind"], t=st["title"], f=st["page_name"], id=st["id"],
-                         p=st["page"], pdf=st["pdf"], tag=tag, ch=st["chapter"]))
-    rows = []
-    for d, st in zip(data, rw.statements):
-        b = bodies.get(st["idx"], "")
-        b = re.sub(r'<a class="pdfpage"[^>]*>.*?</a>', "", b, count=1)
-        b = re.sub(r' id="[^"]*"', "", b)
-        title = f' <span class="stitle">({d["t"]})</span>' if d["t"] else ""
-        pdf = f'<a href="carnet.pdf#page={d["pdf"]}">p.\u00a0{d["p"]}</a>' if d["pdf"] else ""
-        rows.append(
-            f'<details class="entry" data-tag="{d["tag"]}" data-kind="{d["k"]}">'
-            f'<summary><span class="snum">{d["k"]} {d["n"]}</span>{title}'
-            f'<span class="links"><a href="{d["f"]}#{html.escape(d["id"])}">lire</a>{pdf}</span></summary>'
-            f'{b}</details>')
-    note = ("<p class=\"lede\">Tous les énoncés numérotés des carnets. Le filtre « contre-exemples » garde ceux dont le titre "
-            "parle de contre-exemple, de séparation, d’obstruction ou d’exclusion (plus le 7.1, qui n’a pas de titre). "
-            "Cliquer sur un énoncé l’ouvre ici ; « lire » mène à sa place dans le chapitre.</p>")
-    filt = ('<div class="filters"><input id="q" type="search" placeholder="chercher (titre, numéro, type)…">'
-            '<button data-f="" class="on">tout</button><button data-f="counter">contre-exemples</button>'
-            '<button data-f="open">questions</button><button data-f="Théorème">théorèmes</button></div>')
-    body = '<header class="chapter-head"><h1>Énoncés</h1></header>' + note + filt + '<div id="entries">' + "".join(rows) + "</div>"
-    (out / "enonces.html").write_text(page("Énoncés", body, nav, "", ("", ""), "enonces"), encoding="utf-8")
+    def item(st):
+        t = f' ({st["title"]})' if st["title"] else ""
+        pg = f', <a href="carnet.pdf#page={st["pdf"]}">p.\u00a0{st["page"]}</a>' if st["pdf"] else ""
+        return f'<li><a href="{st["page_name"]}#{html.escape(st["id"])}">{st["kind"]} {st["num"]}</a>{t}{pg}</li>'
+
+    def is_counter(st):
+        return bool(COUNTER.search(re.sub(r"<[^>]+>", "", st["title"]))) or st["num"] == "7.1"
+    counter = [st for st in rw.statements if is_counter(st)]
+    open_q = [st for st in rw.statements if st["env"] in ("question", "conjecture")]
+    parts = ['<h1>Énoncés</h1>',
+             '<p>Tous les énoncés numérotés. En premier, ceux dont le titre parle de contre-exemple, de séparation, '
+             'd’obstruction ou d’exclusion (plus le 7.1, qui n’a pas de titre), puis les questions ouvertes.</p>',
+             '<h2 id="contre-exemples">Contre-exemples et obstructions</h2>', f'<ul>{"".join(item(s) for s in counter)}</ul>',
+             '<h2 id="questions">Questions ouvertes</h2>', f'<ul>{"".join(item(s) for s in open_q)}</ul>',
+             '<h2 id="tous">Tous les énoncés</h2>']
+    for p in pages:
+        if p["kind"] == "chapter":
+            sts = [s for s in rw.statements if s["page_name"] == p["file"]]
+            if sts:
+                parts.append(f'<h3>{p["num"]}. {html.escape(tex_inline(p["title"]))}</h3><ul>{"".join(item(s) for s in sts)}</ul>')
+    (out / "enonces.html").write_text(page("Énoncés", "".join(parts), ""), encoding="utf-8")
 
     # ---- home
-    front = {p["file"]: p for p in pages if p["kind"] == "front"}
-    books = [p for p in pages if p["kind"] == "book"]
-    blocks = []
-    for b in books:
+    books = []
+    for b in [p for p in pages if p["kind"] == "book"]:
         chs = [q for q in pages if q.get("book") == b["n"] and q["kind"] == "chapter"]
-        li = "".join(f'<li><a href="{q["file"]}">{q["num"]}. {html.escape(tex_inline(q["title"]))}</a></li>' for q in chs)
-        blocks.append(f'<section class="book-card"><p class="kicker"><a href="{b["file"]}">Livre {roman(b["n"])}</a></p>'
-                      f'<h2><a href="{b["file"]}">{html.escape(tex_inline(b["title"]))}</a></h2>'
-                      f'<p class="epigraph">{html.escape(tex_inline(b["epigraph"]))}</p><ol>{li}</ol></section>')
+        books.append(f'<h3><a href="{b["file"]}">Livre {roman(b["n"])} : {html.escape(tex_inline(b["title"]))}</a></h3>'
+                     f'<ul>{"".join(chap_li(q) for q in chs)}</ul>')
     apps = [p for p in pages if p["kind"] == "chapter" and not p["num"].isdigit()]
-    app_li = "".join(f'<li><a href="{q["file"]}">{q["num"]}. {html.escape(tex_inline(q["title"]))}</a></li>' for q in apps)
     cover = picture_svg(re.search(r"\\begin\{picture\}(.*?)\\end\{picture\}", tex, re.S)[1])
-    ncounter = sum(1 for d in data if d["tag"] == "counter")
     home = (HERE / "site" / "home.html").read_text(encoding="utf-8")
     home = (home.replace("{{cover}}", cover)
-                .replace("{{books}}", "".join(blocks))
-                .replace("{{appendices}}", app_li)
-                .replace("{{nstatements}}", str(len(data)))
-                .replace("{{ncounter}}", str(ncounter))
+                .replace("{{books}}", "".join(books))
+                .replace("{{appendices}}", "".join(chap_li(q) for q in apps))
                 .replace("{{npages}}", str(npages)))
-    (out / "index.html").write_text(page("Carnets mathématiques", home, nav, "", ("", ""), "home"), encoding="utf-8")
+    (out / "index.html").write_text(page("Carnets mathématiques", home, ""), encoding="utf-8")
 
     # ---- assets
-    for f in ("style.css", "site.js"):
-        shutil.copy(HERE / "site" / f, out / f)
+    shutil.copy(HERE / "site" / "style.css", out / "style.css")
     shutil.copy(a.pdf, out / "carnet.pdf")
     (out / ".nojekyll").write_text("")
     print(f"{len(reading)} pages, {len(rw.statements)} statements, {len(bib_entries)} references -> {out}")

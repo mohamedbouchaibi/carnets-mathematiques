@@ -2,7 +2,7 @@
 
 *Structures, obstructions et exemples*
 
-**À lire ici : https://mrb-eel.github.io/carnets-mathematiques/**
+**À lire ici : https://mohamedbouchaibi.github.io/carnets-mathematiques/**
 
 Mes carnets. Cinq livres de résultats, de contre-exemples et de questions ouvertes, autour d'une question : quelles données déterminent une structure, et sous quelles contraintes peut-on la réaliser ?
 
@@ -12,7 +12,7 @@ Mes carnets. Cinq livres de résultats, de contre-exemples et de questions ouver
 4. La géométrie de l'information
 5. L'énergie, le temps et l'oubli
 
-Le site reprend tout le texte, chapitre par chapitre, avec les renvois cliquables et une page qui liste les 275 énoncés (filtre sur les contre-exemples et les questions ouvertes). Le PDF est sur le site et dans `carnets/`.
+Le site reprend tout le texte, chapitre par chapitre, avec les renvois cliquables et la liste des 275 énoncés. Le PDF est sur le site et dans `carnets/`.
 
 Les démonstrations sont à lire sous leurs hypothèses, et les arguments de rigidité du chapitre 4 attendent encore une vérification indépendante. Si tu trouves une erreur, ouvre une issue avec le numéro de l'énoncé.
 
