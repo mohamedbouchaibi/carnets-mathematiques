@@ -1,0 +1,12 @@
+{
+  "orders": 24,
+  "vertices": 492,
+  "cells": 362,
+  "forms": 724,
+  "nonnegative_gram": 704,
+  "other_grams": 20,
+  "stationary": 316,
+  "singular": 20,
+  "negative_part_psd": 16,
+  "rank_one_psd": 4
+}
