@@ -1,3 +1,9 @@
 _site/
 build/
 __pycache__/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+notes/**/*.pdf

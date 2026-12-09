@@ -34,6 +34,12 @@ jobs:
           working_directory: build
           latexmk_use_pdflatex: true
 
+      - name: note on Rogers' question
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: rogers.tex
+          working_directory: notes/rogers
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -44,6 +50,7 @@ jobs:
           export PANDOC=$(python -c "import pypandoc; print(pypandoc.get_pandoc_path())")
           python tools/build_site.py --tex carnets/carnets_mathematiques_edition_augmentee.tex \
             --aux build/carnet.aux --pdf build/carnet.pdf --out _site
+          mkdir -p _site/notes && cp notes/rogers/rogers.pdf _site/notes/rogers.pdf
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

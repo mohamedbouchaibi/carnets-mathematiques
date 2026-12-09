@@ -1,0 +1,253 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Fas}{\mathcal F(\mathrm{as})}
+\newcommand{\id}{\operatorname{id}}
+
+\title[Hom-objects in enriched monoidal categories]{Every object a hom-object, no non-empty hom-object in any enriched monoidal category}
+\author{Mohamed Rayan Bouchaibi}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We answer a question of Morgan Rogers on MathOverflow. Rogers asked whether there is a symmetric monoidal category $\V$ in which every object can occur as a hom-object of a $\V$-category, but some object does not occur as a hom-object $\E(I,X)$ of a monoidal $\V$-category $(\E,\oplus,I)$. Over Pirashvili's category $\Fas$ of finite sets and maps with totally ordered fibres, every finite set carries a monoid structure, so every object is a hom-object. On the other hand, an enriched Eckmann--Hilton argument makes $\E(I,I)$ a commutative monoid, the only commutative monoid in $\Fas$ is the empty set, and from this every hom-object of every monoidal $\Fas$-category is empty. We also classify all small $\Fas$-categories up to enriched equivalence.
+\end{abstract}
+
+\maketitle
+
+\section{The question}
+
+Let $(\V,\otimes,\mathbf 1)$ be a symmetric monoidal category, with no completeness, cocompleteness or closedness assumption. In a MathOverflow question on free monoidal $\V$-categories~\cite{Rogers}, Rogers introduces \emph{monoid mediators}: objects with the actions and pairings that a hom-object $\mathbb C(c,c')$ of a $\V$-category inherits from the monoids $\mathbb C(c,c)$, $\mathbb C(c',c')$ and the object $\mathbb C(c',c)$. Every hom-object is a monoid mediator, and conversely every monoid mediator is a hom-object of a two-object $\V$-category. Rogers conjectures that every monoid mediator $Z$ is of the form $\E(I,X)\cong Z$ for some monoidal $\V$-category $(\E,\oplus,I)$ and object $X$, and asks, as the first point of his modified question:
+
+\begin{quote}
+Is there a symmetric monoidal category $\V$ in which every object is a monoid mediator but some object $X$ fails to appear as a hom-object of the form $\E(I,X)$ in a monoidal $\V$-category $(\E,\oplus,I)$?
+\end{quote}
+
+Theorem~\ref{thm:main} answers this in the affirmative. Here a monoidal $\V$-category has a tensor product which is a $\V$-functor $\E\otimes\E\to\E$, and associators and unit constraints which are $\V$-natural isomorphisms.
+
+\section{The base}
+
+The following category is described by Pirashvili~\cite[Section~3]{Pirashvili}.
+
+\begin{definition}\label{def:Fas}
+The category $\V=\Fas$ has finite sets as objects. A morphism $f\colon X\to Y$ is a map of sets together with a total order on each fibre $f^{-1}(y)$. For $f\colon X\to Y$ and $g\colon Y\to Z$, the composite has underlying map $g\circ f$, and its fibre over $z$ is ordered as the ordered union
+\[
+(gf)^{-1}(z)=\coprod_{y\in g^{-1}(z)}f^{-1}(y):
+\]
+the fibres of $f$ are concatenated in the order of $g^{-1}(z)$. The monoidal product is disjoint union $\amalg$, with unit the empty set $\varnothing$.
+\end{definition}
+
+\begin{proposition}\label{prop:base}
+This defines a symmetric monoidal category. The object $\varnothing$ is initial, and a morphism $X\to\varnothing$ exists if and only if $X=\varnothing$.
+\end{proposition}
+
+\begin{proof}
+Identities have singleton fibres, with their unique order. For three composable maps $f,g,h$, both bracketings order a fibre first according to the fibre of $h$, then that of $g$, then that of $f$, so they give the same ordered list; composition is associative.
+
+The disjoint union of morphisms keeps, in each target block, the fibre orders of the corresponding morphism; it respects composition and identities. The canonical bijections for associativity, unit and the exchange of blocks have a unique lift with ordered fibres, since their fibres are singletons, and they give the symmetric monoidal constraints. Their naturality follows from the fact that the orders inside each fibre are kept, and their coherence identities are those of the block bijections. (One may also pass to the skeleton of finite cardinals, with addition as product, to get a strict symmetric monoidal category.)
+
+Finally there is a unique map $\varnothing\to X$, whose fibres are empty and uniquely ordered, and there is no map from a non-empty set to $\varnothing$.
+\end{proof}
+
+\begin{remark}
+The product $\amalg$ is not a categorical coproduct in $\V$: there are two morphisms from a two-element set to a singleton, one for each order of the fibre, but only one pair of morphisms from the two singletons to the singleton. So the special features of a cocartesian base do not apply.
+\end{remark}
+
+\section{Monoids in the base}
+
+\begin{lemma}\label{lem:all-monoids}
+Every finite set $X$ carries a unital monoid structure in $\V$. Hence every object of $\V$ is the endomorphism object of a one-object $\V$-category, and in particular a monoid mediator.
+\end{lemma}
+
+\begin{proof}
+Write $X_1,X_2$ for two copies of $X$. Take as multiplication $\mu_X\colon X_1\amalg X_2\to X$ the fold map $x_i\mapsto x$, with the order $x_1<x_2$ on each fibre, and as unit $\eta_X\colon\varnothing\to X$ the unique such morphism. The two unit laws are immediate: keeping only one of the two copies, each fibre becomes a singleton again and the resulting morphism is the identity of $X$. On three copies of $X$, the morphisms $\mu_X(\mu_X\amalg\id_X)$ and $\mu_X(\id_X\amalg\mu_X)$ have the same underlying map and the same ordered fibre $x_1<x_2<x_3$ over each $x$, so they are equal in $\V$.
+
+Let $\mathcal A_X$ have a single object $*$, with $\mathcal A_X(*,*)=X$, composition $\mu_X$ and identity $\eta_X$. These axioms are exactly those of a one-object $\V$-category. In Rogers' terminology, the two monoids, the mediator and its partner can all be taken equal to $X$, the actions and pairings being the multiplication. The two ways of letting the middle monoid act before a pairing are $\mu_X(\mu_X\amalg\id_X)$ and $\mu_X(\id_X\amalg\mu_X)$, and their equality is the balancing condition. No commutativity of the multiplication is needed here.
+\end{proof}
+
+\begin{lemma}\label{lem:commutative}
+The only object of $\V$ carrying a commutative unital monoid structure is $\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu\colon X\amalg X\to X$ be any unital multiplication. Its unit is necessarily the unique morphism $\varnothing\to X$. The unit laws force the restrictions of the underlying map of $\mu$ to the two copies to be the identity, so the fibre over an element $x$ is exactly $\{x_1,x_2\}$, with one of its two total orders.
+
+The symmetry $\beta_{X,X}$ exchanges the copies. The composite $\mu\beta_{X,X}$ has the same underlying map as $\mu$, but the order of each two-element fibre is reversed. If $X$ is non-empty, then $\mu\beta_{X,X}\neq\mu$, so $\mu$ is not commutative. For $X=\varnothing$ all the morphisms involved are unique and do give a commutative unital monoid.
+\end{proof}
+
+In fact the monoids of $\V$ can be described completely.
+
+\begin{proposition}\label{prop:signed}
+A unital monoid structure on a finite set $X$ is exactly a partition $X=X_+\amalg X_-$. The unit is the unique morphism $\varnothing\to X$ and the multiplication is the fold map $X_1\amalg X_2\to X$, with the orders
+\[
+x_1<x_2\quad(x\in X_+),\qquad x_2<x_1\quad(x\in X_-).
+\]
+Monoid morphisms are exactly the sign-preserving injections. In particular, writing $\mathrm{FinInj}$ for the category of finite sets and injections, there is an equivalence of categories $\mathrm{Mon}(\V)\simeq\mathrm{FinInj}\times\mathrm{FinInj}$.
+\end{proposition}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:commutative}, the two unit laws force the restrictions of the multiplication to the two copies of $X$ to be the identity. The fibre over $x$ is therefore $\{x_1,x_2\}$, and the choice of its order defines the sign of $x$. Conversely, every such choice is associative: on three copies, both bracketings give the order $x_1<x_2<x_3$ if $x$ is positive and $x_3<x_2<x_1$ if it is negative, and they have the same underlying map.
+
+Let $f\colon X\to Y$ be a morphism of $\V$, and write its ordered fibre over $y$ as $x^1<\dots<x^r$. In $f\mu_X$, the two copies of each $x^j$ form a consecutive block, in the order given by the sign of $x^j$, and the blocks are arranged by $j=1,\dots,r$. In $\mu_Y(f\amalg f)$, all the first copies precede all the second copies if $y$ is positive, and the two groups are in the opposite order if $y$ is negative; inside each group the order is that of the $x^j$. When $r\ge2$, the first two terms therefore have the same underlying element on the side of $f\mu_X$ and two distinct underlying elements on the other side, so the equality is impossible. When $r=1$ it says exactly that $x^1$ and $y$ have the same sign, and when $r=0$ it is automatic. Thus $f$ is a monoid morphism if and only if its underlying map is injective and preserves signs. An injection has a unique lift with ordered fibres. The functors $X\mapsto(X_+,X_-)$ and $(P,N)\mapsto P\amalg N$, with the corresponding signs, give the equivalence.
+\end{proof}
+
+\section{Eckmann--Hilton for the unit of an enriched monoidal category}
+
+\begin{lemma}\label{lem:EH}
+Let $\mathcal W$ be any symmetric monoidal category, with product $\otimes$ and unit $\mathbf 1$. If $(\E,\boxtimes,I)$ is a monoidal $\mathcal W$-category, then $H=\E(I,I)$ is a commutative monoid in $\mathcal W$ for enriched composition.
+\end{lemma}
+
+\begin{proof}
+Write $\mu\colon H\otimes H\to H$ and $\eta\colon\mathbf 1\to H$ for enriched composition and identity. The $\mathcal W$-functor $\boxtimes\colon\E\otimes\E\to\E$ gives
+\[
+\tau\colon H\otimes H\longrightarrow\E(I\boxtimes I,I\boxtimes I).
+\]
+Monoidal coherence gives $u=\lambda_I=\rho_I\colon I\boxtimes I\to I$. Conjugation by $u$ defines an isomorphism of internal monoids
+\[
+\operatorname{Ad}_u\colon\E(I\boxtimes I,I\boxtimes I)\longrightarrow H,
+\]
+built by composing, in the enrichment, with the morphisms representing $u$ and $u^{-1}$ (in the usual notation, $f\mapsto ufu^{-1}$). Set $\nu=\operatorname{Ad}_u\tau$. The inverse conjugation is built from $u^{-1}$ and $u$. The associativity of enriched composition and the equalities $uu^{-1}=\id_I$, $u^{-1}u=\id_{I\boxtimes I}$ show that it respects the composition multiplication and its unit. This handles non-strict unit constraints without identifying $I\boxtimes I$ with $I$.
+
+The $\mathcal W$-naturality of the constraints $\lambda$ and $\rho$ of $\E$ shows that $\eta$ is a two-sided unit for $\nu$. If $\ell_H,r_H$ denote the unit constraints of $\mathcal W$, the corresponding equalities are
+\[
+\nu(\eta\otimes\id_H)\ell_H^{-1}=\id_H,\qquad \nu(\id_H\otimes\eta)r_H^{-1}=\id_H.
+\]
+They say that tensoring an endomorphism of $I$ with the identity of $I$, then identifying $I\boxtimes I$ with $I$, gives back the same enriched morphism.
+
+The compatibility of the $\mathcal W$-functor $\boxtimes$ with composition gives, after conjugation, the interchange identity
+\begin{equation}\label{eq:interchange}
+\mu(\nu\otimes\nu)=\nu(\mu\otimes\mu)(\id_H\otimes\beta_{H,H}\otimes\id_H),
+\end{equation}
+an equality of morphisms $H^{\otimes4}\to H$ in $\mathcal W$, with associators omitted by coherence. The middle symmetry is exactly the one that defines composition in $\E\otimes\E$: the morphism $\tau$ respects the composition of the product of enriched categories, which is obtained by exchanging the two middle factors before composing in each copy, and conjugation, being a morphism of internal monoids, carries this equality to~\eqref{eq:interchange}.
+
+Precompose~\eqref{eq:interchange} with
+\[
+\id_H\otimes\eta\otimes\eta\otimes\id_H\colon H\otimes H\longrightarrow H^{\otimes4},
+\]
+with the unit constraints left implicit. The unit laws reduce the two sides to $\mu$ and $\nu$, so $\mu=\nu$. Precompose the same identity with
+\[
+\eta\otimes\id_H\otimes\id_H\otimes\eta\colon H\otimes H\longrightarrow H^{\otimes4}.
+\] This time we get $\mu=\nu\beta_{H,H}$. Hence $\mu=\mu\beta_{H,H}$. Since composition is already associative and unital, it is a commutative monoid. This is the Eckmann--Hilton argument inside a monoidal category; see also~\cite[Proposition~6.29]{AM}.
+\end{proof}
+
+\begin{remark}
+The argument has to be run on enriched objects. In $\V=\Fas$, the set $\V(\varnothing,H)$ is a singleton for every $H$, so the ordinary set of endomorphisms of the unit could not detect the commutativity of its enriched multiplication. The precompositions in the proof of Lemma~\ref{lem:EH} give equalities of morphisms $H\otimes H\to H$, which is what is needed.
+\end{remark}
+
+\section{The counterexample}
+
+\begin{theorem}\label{thm:main}
+The symmetric monoidal category $(\Fas,\amalg,\varnothing)$ has the following properties. Every object occurs as a hom-object of a $\V$-category. However, for every monoidal $\V$-category $\E$ and all objects $A,B$ of $\E$,
+\begin{equation}\label{eq:empty}
+\E(A,B)=\varnothing.
+\end{equation}
+In particular, a singleton cannot be written as $\E(I,A)$.
+\end{theorem}
+
+\begin{proof}
+The first statement is Lemma~\ref{lem:all-monoids}. For the second, Lemma~\ref{lem:EH} makes $\E(I,I)$ a commutative unital monoid in $\V$, so $\E(I,I)=\varnothing$ by Lemma~\ref{lem:commutative}.
+
+For every object $A$, enriched composition gives a morphism
+\[
+\E(A,I)\amalg\E(I,A)\longrightarrow\E(I,I)=\varnothing.
+\]
+By Proposition~\ref{prop:base} its source is empty, so $\E(A,I)=\E(I,A)=\varnothing$. For any two objects $A,B$, now use the composition
+\[
+\E(A,B)\amalg\E(I,A)\longrightarrow\E(I,B).
+\]
+The second term of the source and the target are empty, so there is a morphism $\E(A,B)\to\varnothing$, which forces $\E(A,B)=\varnothing$ and proves~\eqref{eq:empty}.
+\end{proof}
+
+Monoidal $\V$-categories do exist: the one-object category whose hom-object is $\varnothing$ is one. Its enriched identities are the morphisms $\varnothing\to\varnothing$, since the unit of the base is empty. So the theorem is a genuine restriction on hom-objects, compatible with the unit axioms.
+
+\begin{corollary}\label{cor:free}
+If $X$ is a non-empty finite set, the $\V$-category $\mathcal A_X$ of Lemma~\ref{lem:all-monoids} admits no $\V$-functor to a monoidal $\V$-category. In particular it has no free monoidal $\V$-category.
+\end{corollary}
+
+\begin{proof}
+Such a functor, sending $*$ to $A$, would give a morphism $X\to\E(A,A)=\varnothing$, which is impossible for $X\neq\varnothing$. A free construction would include a universal functor of this kind.
+\end{proof}
+
+So the singleton answers the first point of Rogers' modified question in the affirmative, under the extra hypothesis that every object of the base is a monoid mediator, and it is a counterexample to his conjecture. The base category and the Eckmann--Hilton argument are the classical constructions cited above; their combination gives the obstruction proved here. The two facts used are different in nature: the axioms of composition only ask for an internal monoid, whereas an enriched monoidal unit forces a \emph{commutative} monoid on its endomorphism object. This extra condition, followed by the composition maps into the unit, produces the obstruction.
+
+\section{All $\Fas$-categories}
+
+For completeness we describe every $\V$-category, $\V=\Fas$. We work with monoids \emph{internal to} $\Fas$; algebras over the PROP $\Fas$ are a different notion. For a non-empty set $S$ and a signed monoid $X$ (Proposition~\ref{prop:signed}), let $\mathcal C(S,X)$ be the $\V$-category with set of objects $S$, all hom-objects equal to $X$, all compositions $\mu_X$ and all identities $\eta_X$. Our convention for composition is $\mathcal A(b,c)\amalg\mathcal A(a,b)\to\mathcal A(a,c)$.
+
+\begin{theorem}\label{thm:normal-form}
+Every small non-empty $\V$-category $\mathcal A$ is isomorphic, as a $\V$-category, to $\mathcal C(\operatorname{Ob}\mathcal A,X)$ for a signed monoid $X$. It is therefore $\V$-equivalent to the one-object $\V$-category associated with $X$.
+
+For non-empty sets $S,T$, a $\V$-functor $\mathcal C(S,X)\to\mathcal C(T,Y)$ consists exactly of a map $h\colon S\to T$ and an injection of signed monoids $f\colon X\hookrightarrow Y$, used on all hom-objects. Between two such functors $(h,f)$ and $(k,g)$ there is a $\V$-natural transformation if and only if $f=g$; when it exists it is unique and invertible.
+\end{theorem}
+
+\begin{proof}
+Since the unit $\varnothing$ is initial, the set $\mathcal A_0(a,b)=\V(\varnothing,\mathcal A(a,b))$ has exactly one element. The underlying ordinary category $\mathcal A_0$ is therefore codiscrete: there is a unique morphism between any two objects, and it is invertible.
+
+Choose $o\in\operatorname{Ob}\mathcal A$, put $X=\mathcal A(o,o)$ with its composition monoid, and write $u_a\colon o\to a$, $v_a\colon a\to o$ for the unique underlying morphisms. Enriched composition defines isomorphisms in $\V$
+\[
+t_{a,b}\colon\mathcal A(a,b)\longrightarrow X,\qquad t_{a,b}(z)=v_bzu_a,
+\]
+with inverses $w\mapsto u_bwv_a$. These expressions stand for the morphisms of the base obtained by composing with the representatives $\varnothing\to\mathcal A(o,a)$ and $\varnothing\to\mathcal A(b,o)$, together with the unit constraints; they do not assume an elementwise description of the enrichment. The identities $u_av_a=\id_a$ and $v_au_a=\id_o$, and enriched associativity, give
+\[
+t_{a,c}\,m_{a,b,c}=\mu_X(t_{b,c}\amalg t_{a,b}),\qquad t_{a,a}\,j_a=\eta_X.
+\]
+So the $t_{a,b}$ define a $\V$-isomorphism, identity on objects, onto $\mathcal C(\operatorname{Ob}\mathcal A,X)$. Proposition~\ref{prop:signed} gives the signs of $X$. The inclusion of the subset of objects $\{o\}$ and the constant functor to $o$, both the identity on $X$, are inverse $\V$-equivalences up to natural isomorphism.
+
+A $\V$-functor between normal forms has a map $h$ on objects and morphisms $f_{a,b}\colon X\to Y$ with
+\[
+f_{a,c}\mu_X=\mu_Y(f_{b,c}\amalg f_{a,b}).
+\]
+Precomposing successively with $\eta_X\amalg\id_X$ and $\id_X\amalg\eta_X$, and using the uniqueness of morphisms out of $\varnothing$, gives $f_{a,c}=f_{a,b}=f_{b,c}$. So all the $f_{a,b}$ are one morphism $f$, and the remaining equality says that $f$ is a monoid morphism; Proposition~\ref{prop:signed} applies. Conversely, every such pair $(h,f)$ defines a $\V$-functor.
+
+Finally, each component of a $\V$-natural transformation is necessarily the unique morphism $\varnothing\to Y$. Its naturality equation, after applying the unit laws, is exactly $f=g$. If this holds, the unique components define the transformation and its inverse, and their composites are the identity transformations.
+\end{proof}
+
+\begin{corollary}\label{cor:classification}
+The $\V$-equivalence classes of small non-empty $\V$-categories are parametrised by the pairs $(p,q)\in\mathbb N^2$, with $p=|X_+|$ and $q=|X_-|$. The functor $(h,f)$ of Theorem~\ref{thm:normal-form} is a $\V$-equivalence if and only if $f$ is bijective. More precisely, the $2$-category of small non-empty $\V$-categories is biequivalent to $\mathrm{FinInj}\times\mathrm{FinInj}$, viewed as a locally discrete $2$-category.
+\end{corollary}
+
+\begin{proof}
+A functor between normal forms is $\V$-fully faithful exactly when $f$ is an isomorphism in $\V$, that is a bijection. Its ordinary essential surjectivity is automatic since $S,T$ are non-empty and the underlying categories are codiscrete. One can also build a quasi-inverse directly by choosing a constant map $T\to S$ and using $f^{-1}$. Conversely, a $\V$-quasi-inverse forces an injection $g$ with $gf=\id_X$ and $fg=\id_Y$, by the classification of natural transformations. The one-object categories thus form a locally discrete sub-$2$-category, identified with $\mathrm{Mon}(\V)$, and every non-empty category is equivalent to one of them.
+\end{proof}
+
+The empty $\V$-category gives one more class, distinct from the pair $(0,0)$, which represents a \emph{non-empty} category all of whose hom-objects are empty. The codiscreteness of the underlying ordinary category is therefore not enough to recognise a $\V$-equivalence: a functor corresponding to a strict signed injection is an ordinary equivalence, but not a $\V$-equivalence. This distinction makes visible all the enriched categories that occur in the answer to Rogers' question.
+
+\begin{thebibliography}{9}
+
+\bibitem{AM}
+M.~Aguiar and S.~Mahajan,
+\emph{Monoidal Functors, Species and Hopf Algebras},
+CRM Monograph Series~29, American Mathematical Society, 2010.
+Proposition~6.29 refers to the version on the first author's web page,
+\url{https://pi.math.cornell.edu/~maguiar/a.pdf}, pp.~180--181.
+
+\bibitem{Pirashvili}
+T.~Pirashvili,
+\emph{On the PROP corresponding to bialgebras},
+\href{https://arxiv.org/abs/math/0110014}{arXiv:math/0110014} (2001), Section~3.
+
+\bibitem{Rogers}
+M.~Rogers,
+\emph{Free enriched monoidal categories},
+MathOverflow question 451956 (2023), and the author's answer of 3~August 2023, edited 4~August 2023,
+\url{https://mathoverflow.net/questions/451956}.
+
+\end{thebibliography}
+
+\end{document}

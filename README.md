@@ -20,6 +20,7 @@ Les démonstrations sont à lire sous leurs hypothèses, et les arguments de rig
 
 - `carnets/` : la source LaTeX et le PDF
 - `certificats/` : les scripts de vérification cités dans le texte et leurs données. Ils tournent à chaque modification et doivent retrouver exactement les mêmes `.json`.
+- `notes/` : des résultats sortis du carnet, en anglais. Pour l'instant `notes/rogers`, le chapitre 10 (réponse à une question de Rogers sur MathOverflow)
 - `tools/` : ce qui fabrique le site à partir du `.tex`
 
 Pour compiler : `pdflatex carnets_mathematiques_edition_augmentee.tex` (deux fois), avec les fichiers de `certificats/` dans le même dossier pour qu'ils soient joints au PDF.
