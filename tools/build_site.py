@@ -682,6 +682,7 @@ def main():
 
     # ---- assets
     shutil.copy(HERE / "site" / "style.css", out / "style.css")
+    shutil.copytree(HERE / "site" / "fonts", out / "fonts")
     shutil.copy(a.pdf, out / "carnet.pdf")
     (out / ".nojekyll").write_text("")
     print(f"{len(reading)} pages, {len(rw.statements)} statements, {len(bib_entries)} references -> {out}")

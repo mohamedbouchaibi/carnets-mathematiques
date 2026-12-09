@@ -1,9 +1,13 @@
+@font-face { font-family: "LM"; src: url("fonts/lmroman10-regular.otf"); font-weight: normal; font-style: normal; }
+@font-face { font-family: "LM"; src: url("fonts/lmroman10-italic.otf"); font-weight: normal; font-style: italic; }
+@font-face { font-family: "LM"; src: url("fonts/lmroman10-bold.otf"); font-weight: bold; font-style: normal; }
+
 body {
   max-width: 42em;
   margin: 2em auto;
   padding: 0 1em;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
+  font-family: "LM", "Latin Modern Roman", serif;
+  font-size: 20px;
   line-height: 1.55;
   color: #222;
   background: #fff;
