@@ -179,3 +179,12 @@ ol.chapters li { margin: 0.4rem 0; }
 .bibentry p { margin: 0; }
 :target { animation: flash 1.6s ease-out; }
 @keyframes flash { from { background: color-mix(in srgb, var(--accent) 18%, transparent); } }
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .top { padding: 0.65rem 1rem; }
+  .brand { font-size: 0.95rem; white-space: nowrap; }
+  .links { gap: 0.75rem; }
+  .layout { padding: 1.5rem 1rem 4rem; }
+  .statement { padding: 0.8rem 0.8rem 0.2rem; }
+}
