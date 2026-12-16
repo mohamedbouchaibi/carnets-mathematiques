@@ -1,6 +1,6 @@
 # Certificats
 
-Les treize fichiers joints au PDF (annexe A), sortis tels quels. Les scripts vérifient leurs calculs avec des `assert` et reconstruisent les `.json` sans les lire. Le workflow `certificats` les relance à chaque modification et vérifie que les `.json` sortent identiques.
+Les quatorze fichiers joints au PDF (annexe A), sortis tels quels. Les scripts vérifient leurs calculs avec des `assert` et reconstruisent les `.json` sans les lire. Le workflow `certificats` les relance à chaque modification et vérifie que les `.json` sortent identiques.
 
 Leur portée est celle de l'annexe A : ils ne prouvent pas les autres chapitres.
 
@@ -11,6 +11,7 @@ Leur portée est celle de l'annexe A : ils ne prouvent pas les autres chapitres.
 - `certificat_fini.py`
 - `controle_geometrie_reelle.py` (joint à la fin du chapitre 19)
 - `controle_rayons_ponderes.py` (joint à la fin du chapitre 20)
+- `certificat_bordure_impaire.py` (joint au chapitre 2 ; il n'utilise que mpmath)
 
 Python 3.10 ou plus, sans `-O` :
 

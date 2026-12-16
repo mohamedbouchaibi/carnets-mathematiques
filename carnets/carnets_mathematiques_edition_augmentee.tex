@@ -2041,10 +2041,51 @@ Par continuité, une valeur intermédiaire fournit la dernière
 valeur singulière, portant leur multiplicité à $s=q-m^2$.
 \end{proof}
 
-Ainsi, pour $m$ puissance de deux, les produits tensoriels de la
-matrice de Hadamard d'ordre deux épuisent la bande entière.
-L'hypothèse porte sur un moyen de border le carré. La nécessité
-d'une telle matrice réelle ne découle nullement du problème complexe.
+Ainsi la bande entière est atteinte dès qu'il existe une matrice de
+Hadamard réelle d'ordre $m^2$. C'est le cas s'il en existe une d'ordre
+$m$, puisque $H\otimes H$ convient, en particulier pour $m$ puissance
+de deux. C'est aussi le cas pour tout $m$ pair au plus $24$ : les
+ordres multiples de quatre inférieurs à $668$ sont tous
+réalisés~\cite{hadamard-428}. Pour $m=6$, la construction de Paley de
+type II fournit l'ordre $36$. L'hypothèse porte sur un moyen de border
+le carré. La nécessité d'une telle matrice réelle ne découle nullement
+du problème complexe.
+
+Pour $m$ impair, $m^2$ est impair et aucune matrice de Hadamard réelle
+d'ordre $m^2$ n'existe. Les deux premiers cas se traitent pourtant par
+une matrice circulante.
+
+\begin{proposition}[Les tailles dix-sept et quarante-neuf]
+\label{prop:fusion-circulante}
+Pour $(q,m)=(17,3)$ et $(q,m)=(49,5)$, il existe une matrice circulante
+de taille $q$, à entrées de module un, de norme $d$, dont exactement
+$q-m^2$ valeurs singulières valent $d$. Pour $m=3$ et $m=5$, la
+condition $q\le2m^2$ caractérise donc exactement la faisabilité locale.
+\end{proposition}
+
+\begin{proof}
+Écrivons $M=(x_{a-b})_{a,b\in\mathbb Z/q}$ avec $x_0=1$ et
+$x_c=e^{i\theta_c}$. La matrice $M$ est normale ; ses valeurs propres
+sont les $\lambda_j=\sum_c x_c\,\omega^{-jc}$, $\omega=e^{2i\pi/q}$,
+et ses valeurs singulières sont leurs modules. On impose
+$|\lambda_j|^2=d^2$ pour $j$ dans un ensemble $J$ de $q-m^2$ fréquences,
+soit $q-m^2$ équations en $q-1$ phases. Le fichier
+\texttt{certificat\_bordure\_impaire.py} donne $J$ et des phases
+approchées à cinquante chiffres. Il fixe $m^2-1$ de ces phases et
+applique aux $q-m^2$ autres le test de Krawczyk en arithmétique
+d'intervalles, sur une boîte de rayon $10^{-40}$. Le test établit
+l'existence d'une solution exacte dans la boîte. Sur toute la boîte,
+les autres modules vérifient $|\lambda_j|^2\le d^2-30$ pour $q=17$ et
+$|\lambda_j|^2\le d^2-95$ pour $q=49$. La norme vaut donc $d$, atteinte
+exactement $q-m^2$ fois.
+\end{proof}
+
+Ce sont des solutions numériques certifiées, sans formule close. Nous
+ne savons pas d'où viennent les ensembles $J$, ni si une matrice
+circulante existe pour tout $m$ impair. Le cas suivant est $m=7$,
+$q=97$.
+
+\JoindreCertificat{certificat_bordure_impaire.py}
 
 \section{Un anneau de fusion qui sépare les tests combinés}\label{sec:combined-fusion-tests}
 
@@ -14242,7 +14283,10 @@ apparues lors des augmentations de rang.
 \item Pour les réalisations presque groupales, peut-on border la
 matrice de taille $2m^2-2$ sans supposer l'existence d'une matrice de
 Hadamard réelle d'ordre $m^2$ ? Le problème concerne la seule taille
-$q=2m^2-1$ que la compression ne fournit pas uniformément.
+$q=2m^2-1$ que la compression ne fournit pas uniformément. Les cas
+$m=3$ et $m=5$ sont résolus par des matrices circulantes certifiées
+(proposition~\ref{prop:fusion-circulante}) ; le premier cas ouvert est
+$m=7$, $q=97$.
 \end{enumerate}
 
 Les arguments de ce chapitre sont donn\'es pour les mod\`eles exacts
@@ -19745,7 +19789,7 @@ et des chemins binaires. Il n'est pas nécessaire de supposer connues des
 données numériques non communiquées.
 
 \paragraph{Pièces jointes au volume.}
-Cette édition incorpore les treize fichiers suivants :
+Cette édition incorpore les quatorze fichiers suivants :
 \begin{quote}\small\ttfamily
 certificat\_fusion.py\\
 certificat\_positions.py\\
@@ -19759,7 +19803,8 @@ certificat\_fini.py\\
 couplages\_rang3.json\\
 rangs\_projectifs.json\\
 controle\_geometrie\_reelle.py\\
-controle\_rayons\_ponderes.py
+controle\_rayons\_ponderes.py\\
+certificat\_bordure\_impaire.py
 \end{quote}
 Certains navigateurs (Chrome, Safari) et Aperçu sur macOS ne montrent pas
 les pièces jointes d'un document PDF. On peut les extraire depuis le
@@ -19805,7 +19850,7 @@ imprimées dans le texte. Les notes distinguent les preuves ordinaires
 sur les groupes abéliens des passages spectraux, ainsi que les lemmes
 algébriques de la construction catégorique des projecteurs. Les fichiers
 Lean et les nouveaux journaux de calcul mentionnés dans ce document
-n'ont pas été fournis avec lui ; seuls les treize certificats déjà
+n'ont pas été fournis avec lui ; seuls les certificats déjà
 énumérés sont incorporés ici. Aucun résultat conditionnel n'est promu
 au rang de théorème vérifié sur la seule foi de ce compte rendu.
 
@@ -20615,6 +20660,10 @@ Quantum \textbf{2} (2018), 54, notamment section IV.
 J. Bourgain, F. A. Grünbaum, L. Velázquez et J. Wilkening,
 \emph{Quantum recurrence of a subspace and operator-valued Schur functions},
 \url{https://arxiv.org/abs/1302.7286}.
+\bibitem{hadamard-428}
+H. Kharaghani et B. Tayfeh-Rezaie, \emph{A Hadamard matrix of order 428},
+J. Combin. Des. \textbf{13} (2005), 435--440.
+
 \bibitem{weimann-roe}
 M. Weimann et J. Roé, \emph{A short introduction to valued fields},
 corollaires 2.4 et 3.4, section 4.1,
