@@ -14232,10 +14232,11 @@ dimension deux : le compl\'ement d'une droite y est encore une droite.
 \item Pour $p=a/b$ rationnel non uniforme, le th\'eor\`eme
 \ref{mem:rational} impose $b$ comme borne inf\'erieure asymptotique
 mais ne donne pas la suffisance. Pour $p=1/3$, les chapitres suivants
-excluront trois puis six dimensions. Le théorème~\ref{retour:trois-minima}
-réalise dans neuf dimensions la loi du premier retour. Peut-on y
-réaliser toutes les longueurs ? Il faut contrôler les états conditionnels de la mémoire
-le long de toutes les histoires. Une borne quantitative pour les poids
+excluront trois, six puis neuf dimensions (théorème~\ref{tn:main}),
+bien que le théorème~\ref{retour:trois-minima} réalise en dimension neuf
+la loi du premier retour. Douze dimensions suffisent-elles ? Il faut
+contrôler les états conditionnels de la mémoire le long de toutes les
+histoires. Une borne quantitative pour les poids
 irrationnels devrait en outre contr\^oler les petites valeurs propres
 apparues lors des augmentations de rang.
 \item Pour les réalisations presque groupales, peut-on border la
@@ -15481,7 +15482,8 @@ La dimension neuf est donc le premier candidat pour les poids $1/3,2/3$.
 C'est aussi la dimension exacte d'un premier retour géométrique de
 paramètre $1/3$ en moyenne uniforme, par le théorème~\ref{retour:trois-minima}.
 La coïncidence est tentante. Mais cette loi ne dit rien de l'état
-laissé par le retour, dont dépend la prochaine excursion.
+laissé par le retour, dont dépend la prochaine excursion, et le
+chapitre~\ref{chap:tiers-neuf} exclut finalement la dimension neuf.
 Le spectre de la proposition
 \ref{rt:nine} distingue deux cas : une compression minoritaire
 de rang un et deux valeurs singulières positives dont les carrés
@@ -16289,7 +16291,7 @@ pas les circuits ap\'eriodiques \`a ceux de p\'eriode born\'ee. Nous ne
 connaissons pas de raison pour laquelle une telle r\'eduction serait
 possible.
 
-\begin{question}
+\begin{question}\label{pur:nine-question}
 Le probl\`eme du cycle de poids $1/3,2/3$ en dimension neuf revient
 maintenant, dans tout r\'egime stationnaire en loi extrait ci-dessus,
 \`a des familles pures bilat\'erales dans les secteurs de dimension trois.
@@ -16300,9 +16302,12 @@ dimension cinq compl\'ementaires qui ne proviennent pas de deux bases,
 ou construire une suite de retours qui les transporte? Une recherche
 p\'eriodique peut d\'esormais imposer le certificat de la
 proposition~\ref{pur:certificate} et utiliser le retour effectif
-de rang un du corollaire~\ref{pur:periodic}. Le cas g\'en\'eral de
-la dimension neuf reste ouvert dans ces notes.
+de rang un du corollaire~\ref{pur:periodic}.
 \end{question}
+
+Le chapitre~\ref{chap:tiers-neuf} r\'epond \`a la question g\'en\'erale :
+aucune m\'emoire complexe de dimension neuf ne convient. L'argument ne
+passe pas par la classification de ces familles, qui reste ouverte.
 
 \chapter{Géométries finies et nécessité des phases complexes}
 \label{chap:finite-geometries}
@@ -16878,7 +16883,9 @@ ici dans les relations des rayons, pas seulement dans le choix
 des coordonnées. Une suite de matrices complexifiables à partir
 d'un circuit réel par des changements orthonormés de bases de
 mémoire à chaque date ne peut contourner le corollaire réel, car
-ces changements s'annulent dans chaque produit de blocs.
+ces changements s'annulent dans chaque produit de blocs. Le
+chapitre~\ref{chap:tiers-neuf} montre finalement qu'aucune réalisation
+complexe de dimension neuf n'existe.
 
 Il reste à étudier les familles complexes de quatre rayons dont
 le barycentre $I/3$ exige des poids non uniformes, et celles de
@@ -17751,7 +17758,8 @@ apériodiques dont les masses prennent une infinité de valeurs,
 des alternances avec des familles de projecteurs dépendants et
 les géométries de dimensions différentes non couvertes ici. Ces
 résultats ne décident donc pas l'existence générale d'une mémoire
-complexe de dimension neuf. La classification de la
+complexe de dimension neuf ; le chapitre suivant la tranche par un
+autre argument. La classification de la
 proposition~\ref{pur:geometry} et le test polynomial du
 chapitre~\ref{chap:bilateral-purity} restent utiles dans ces cas.
 
@@ -17770,6 +17778,917 @@ supplémentaires; les démonstrations de valuation ci-dessus ne reposent
 sur aucune énumération.
 
 \JoindreCertificat{controle_rayons_ponderes.py}
+
+\chapter{L'obstruction du tiers en dimension neuf}
+\label{chap:tiers-neuf}
+
+Les trois chapitres précédents ont ramené le cycle de poids $1/3,2/3$
+en dimension neuf à deux familles de rayons dans chaque secteur
+minoritaire de dimension trois. Ils en ont exclu plusieurs géométries,
+mais pas toutes, et la question~\ref{pur:nine-question} restait
+ouverte. Nous la tranchons ici sans achever la classification des
+familles : une seule coupure dans le temps suffit à rendre finies les
+quantités que l'on compare.
+
+Reprenons les notations du chapitre~\ref{chap:ranktwo-memory}. Soit $P$
+la matrice d'une permutation $\pi$ de $N$ lettres dont tous les cycles
+sont de longueur au moins trois, et posons
+\[
+       B=B_{1/3}=pI+qP,\qquad  p=\frac13,\qquad q=\frac23 .
+\]
+Le protocole est celui de la définition~\ref{mem:definition}. À chaque
+date, une copie neuve de $\mathbb C^N$ dans un état de la base prescrite
+interagit unitairement avec une même mémoire complexe $K$. On ne touche
+plus aux copies sorties. Les unitaires peuvent dépendre de la date et de
+la longueur du circuit ; ils sont fixés avant le choix des entrées. La
+mémoire, initialement pure, ne subit ni mesure ni réinitialisation.
+Comme au chapitre~\ref{chap:memory-recurrent}, $s_n(B)$ est la moindre
+dimension permettant, pour toutes les entrées,
+\[
+ \Pr(i_1,\ldots,i_n\mid j_1,\ldots,j_n)
+       =\prod_{t=1}^n B_{i_t j_t},\qquad
+ s_\infty(B)=\sup_{n\ge1}s_n(B).
+\]
+
+\begin{theorem}[L'obstruction du tiers]\label{tn:main}
+Il existe une longueur finie au-delà de laquelle aucune mémoire complexe
+de dimension au plus neuf ne réalise exactement ces lois. Plus précisément,
+\[
+                         \boxed{s_\infty(B_{1/3})\ge 12.}
+\]
+L'impossibilité en dimension neuf vaut aussi pour une mémoire initialement
+traciale, de densité $I_9/9$.
+\end{theorem}
+
+\noindent
+Cela remplace la borne neuf du corollaire~\ref{rt:third}. L'inégalité
+ne donne ni une réalisation en dimension douze ni une valeur explicite
+de la longueur interdite.
+
+\paragraph{Idée de la preuve.}
+Après les réductions des chapitres~\ref{chap:ranktwo-memory}
+à~\ref{chap:weighted-rays}, le problème se joue dans des espaces de
+dimension trois. Le passé et l'avenir y donnent deux familles de rayons.
+Les masses de ces rayons peuvent parcourir une infinité de valeurs ;
+c'est ce qui limitait les arguments de valuation du
+chapitre~\ref{chap:weighted-rays}. Fixons en revanche une coupure dans
+le temps. Sur les rayons de la mémoire entière, il n'y a qu'un nombre
+fini de fonctions à valeurs dans $\{0,1\}$ qui s'écrivent
+$x\mapsto\langle x,Hx\rangle$.
+
+Cette finitude intervient deux fois. Dans le sens de l'avenir, elle rend
+possible une réduction simultanée de toutes ces fonctions modulo une
+valuation au-dessus de $2$. Dans le sens du passé, elle permet de comparer
+les premiers termes de sommes \emph{finies}, même si les masses changent
+à chaque date. Le lien entre les deux sens est une identité géométrique
+entre deux masses de cercles, $ac=1/3$. Elle transforme une paire de
+masses de résidu nul d'un côté en deux masses de résidu non nul de l'autre.
+
+\paragraph{Dépendances.}
+Les deux premières sections redonnent, sous la forme utilisée ici, des
+réductions déjà présentes : le passage au régime tracial et à une loi
+stationnaire (théorème~\ref{rec:equivalence}, lemme~\ref{pur:shift}),
+les deux blocs (lemme~\ref{mem:block}), la récurrence des singularités
+(lemme~\ref{rt:singular-frequency}, ici pour un rang quelconque), la
+purification (théorème~\ref{pur:three-pure}) et le transport des rayons
+\eqref{wr:transport}. Nous gardons leurs preuves courtes pour que le
+chapitre se lise d'un seul tenant. Le passage aux fonctions binaires sur
+la mémoire entière commence à la section~\ref{tn:sec-binary}. La dernière
+section rassemble les cas.
+
+\section{Le régime tracial et les compressions singulières}
+
+\paragraph{Passage à la trace.}
+Supposons que toutes les longueurs soient possibles avec une dimension
+bornée par $D$. Par extension orthogonale et changement de base, on fixe
+la dimension et le vecteur initial. La compacité et une extraction
+diagonale donnent une suite infinie exacte, car les lois d'un préfixe
+sont indépendantes des interactions ultérieures. Le même argument
+s'applique à des circuits initialement traciaux de dimension fixée.
+
+Avec des entrées uniformes et indépendantes, soit $\sigma_t$ l'état moyen
+après $t$ dates et $S_t=\im\sigma_t$. L'unitaire $W_t$ envoie
+$\mathbb C^N\otimes S_{t-1}$ dans $\mathbb C^N\otimes S_t$. En effet, pour un opérateur
+positif, l'annulation de la trace partielle sur un vecteur entraîne
+l'annulation sur chacun des vecteurs produits correspondants. Les
+dimensions croissent au sens large puis se stabilisent en $s\le D$.
+Les restrictions deviennent unitaires et l'on identifie les $S_t$ à
+$K=\mathbb C^s$.
+
+À une telle date, $\sigma\ge\lambda I_K$ pour un $\lambda>0$. Repartons
+pour comparaison de $I_K/s$. Si $Q_m$ est la loi des $m$ couples
+entrée-sortie suivants et $\nu(i,j)=B_{ij}/N$, la positivité donne
+$Q_m\le (s\lambda)^{-1}\nu^{\otimes m}$. Par conséquent, pour toute
+partition en intervalles disjoints $J$ de ces $m$ dates,
+\[
+  \sum_J D(Q_J\Vert\nu^{\otimes |J|})
+   \ \le\ D(Q_m\Vert\nu^{\otimes m})
+   \ \le\ \log(1/(s\lambda)).
+\]
+La différence dans la première inégalité est l'entropie relative à la
+loi produit des marginales. L'état tracial moyen reste tracial. Pour
+chaque longueur, parmi des intervalles disjoints de cette longueur, le
+défaut d'entropie tend donc vers zéro. Une limite compacte fournit un
+circuit tracial exact de cette longueur, toujours en dimension $s$.
+
+Tout sous-intervalle d'un tel circuit est exact depuis la trace, en
+moyennant les entrées antérieures. En centrant les intervalles puis en
+extrayant, on obtient une suite bilatérale exacte sur chaque intervalle.
+Sur l'espace compact de ces suites, une limite des moyennes des
+translatées d'une masse de Dirac donne une probabilité invariante.
+Seule la \emph{loi des suites} est ainsi rendue stationnaire.
+
+\paragraph{Les deux blocs.}
+À la date $t$, la colonne $j$ de $W_t$ n'a que les blocs $A_{t,j}$
+à la ligne $j$ et $C_{t,j}$ à la ligne $\pi(j)$. Les zéros sont imposés
+par la trace. Deux colonnes distinctes ont au plus une ligne commune.
+L'orthogonalité des colonnes entraîne donc l'orthogonalité des images
+des blocs d'une même ligne. La somme de leurs produits $MM^*$ vaut $I$,
+donc ce sont des projections. Il vient
+\[
+ \begin{gathered}
+ \operatorname{rg} A_{t,j}=sp=k,\qquad \operatorname{rg} C_{t,j}=sq=d=2k,\qquad R_{t,j}=\im A_{t,j},\\
+ A_{t,j}^*A_{t,j}+C_{t,j}^*C_{t,j}=I,\qquad
+ \im C_{t,j}=R_{t,\pi(j)}^\perp .
+ \end{gathered}
+\]
+En particulier, $3\mid s$. Pour un mot de blocs permis, notons $X$
+le produit chronologique, dernier bloc à gauche, chaque bloc $M$ étant
+divisé par la racine de son poids $w_M$ ($p$ ou $q$). L'indépendance des sorties pour les entrées prescrites donne
+\[
+ \frac{1}{s}\tr\bigl((M_v\cdots M_u)^*(M_v\cdots M_u)\bigr)
+ =\prod_{i=u}^v w_{M_i},\qquad \tr(X^*X)=s .
+\]
+Pour un chemin partant d'un secteur $R_{t,j}$ et finissant
+par un bloc $A$ à une date ultérieure, le produit normalisé restreint à
+ce secteur, noté $T$, vérifie $\tr(T^*T)=k$ par conditionnement. En effet, après le premier $A$, la
+densité conditionnelle issue de la trace est $I_R/k$. Plus explicitement,
+si le dernier bloc $M_v$ est un $A$ et $v>t$,
+\[
+ T=\frac{M_v\cdots M_{t+1}|_{R_{t,j}}}
+          {\sqrt{w_{M_v}\cdots w_{M_{t+1}}}} .
+\]
+Ces chemins se composent et ne sont jamais nuls. En particulier, on
+peut imposer librement les indices des $A$ à deux dates consécutives
+car les entrées sont préparées séparément.
+
+\begin{lemma}[Récurrence des singularités]\label{tn:sing}
+Pour $j$ fixé, tout intervalle de $d^2+1$ dates contient deux dates
+successives $t,t+1$ telles que $A_{t+1,j}|_{R_{t,\pi(j)}}$ soit singulière.
+\end{lemma}
+\begin{proof}
+Posons $D_t=C_{t,j}|_{\im C_{t-1,j}}$. Dans l'image de $C_{t,j}$,
+soit $V_t$ l'espace réel engendré par les densités obtenues depuis la
+trace par les suffixes non vides de la suite de blocs $C_{\cdot,j}$
+jusqu'à $t$ dans l'intervalle. Il contient l'identité sur cette image.
+L'exactitude donne
+\[
+ D_t V_{t-1}D_t^*\subseteq V_t,\qquad
+ \tr(D_t^*D_t Z)=q\tr Z\quad(Z\in V_{t-1}).
+\]
+Si $D_t$ est inversible et si les dimensions sont égales, l'inclusion
+est une égalité, donc $(D_t^*D_t)^{-1}\in V_{t-1}$. Pour $G=D_t^*D_t$,
+on obtient $\tr G=dq$ et $\tr G^{-1}=d/q$. L'égalité dans Cauchy--Schwarz
+impose $G=qI$. Or les deux sous-espaces de dimension $d>s/2$ que sont
+$\im C_{t-1,j}$ et l'espace initial de $C_{t,j}$ se rencontrent, donc
+$G$ a la valeur propre $1$. L'inversibilité forcerait ainsi une croissance
+stricte à chaque pas, impossible au-delà de $d^2$ dimensions.
+Enfin $D_{t+1}$ est singulière si et seulement si l'espace initial de
+$A_{t+1,j}$ rencontre $R_{t,\pi(j)}^\perp$ non trivialement. La projection
+entre les deux espaces de dimension $k$, puis son adjointe, donnent
+l'assertion.
+\end{proof}
+
+Pour $k=1$, la singularité contredit aussitôt la non-nullité des chemins ;
+c'est le cas $s=3$ du corollaire~\ref{rec:double}. Il reste à exclure $k=2,3$.
+
+\section{Les deux histoires et leurs rayons}\label{tn:sec-pure}
+
+Fixons la loi invariante ci-dessus, indépendamment d'une suite bilatérale
+de lettres de loi produit $\nu$. Après la date $t$, considérons
+\[
+ \rho_t^{(n)}=\frac{X_{[t-n+1,t]}X_{[t-n+1,t]}^*}{s},
+ \qquad
+ \sigma_t^{(n)}=\frac{X_{[t+1,t+n]}^*X_{[t+1,t+n]}}{s}.
+\]
+Pour la suite d'unitaires fixée, ce sont deux martingales bornées, de
+moyenne $I/s$. En effet, moyenner le bloc ajouté à l'extrémité lointaine
+revient à utiliser $\sum_M MM^*/N=\sum_M M^*M/N=I$. Les limites
+$\rho_t,\sigma_t$ sont des densités, indépendantes conditionnellement
+aux unitaires. Les mises à jour sont
+$\rho_t=M_t\rho_{t-1}M_t^*/w_{M_t}$ et
+$\sigma_{t-1}=M_t^*\sigma_t M_t/w_{M_t}$.
+
+\begin{lemma}[Purification]\label{tn:pur}
+Pour $k=2$ ou $3$, les deux densités limites ont presque sûrement rang un
+à toute date.
+\end{lemma}
+\begin{proof}
+Pour $\rho=\rho_{t-1}$ et chacun des blocs de la date $t$, posons
+$Z_M=\sqrt\rho\,M^*M\sqrt\rho/w_M$. Ces densités ont les spectres des
+états mis à jour, et $\sum_M\nu(M)Z_M=\rho$. Ainsi
+\[
+ \sum_M\nu(M)\tr Z_M^2-\tr\rho^2
+           =\sum_M\nu(M)\tr\bigl((Z_M-\rho)^2\bigr).
+\]
+La moyenne du premier membre est nulle par stationnarité. Ainsi
+$Z_M=\rho$ pour chaque bloc permis. Le bloc normalisé est donc isométrique
+sur $\im\rho$. De même, l'adjoint normalisé est isométrique sur
+$\im\sigma_t$. Ces propriétés valent simultanément pour tous les mots
+finis, de probabilité positive. Les spectres sont préservés. Pour presque
+toute suite d'unitaires fixée, chacun est mesurable par rapport à la queue
+lointaine de son histoire, donc constant presque sûrement par la loi du
+zéro-un.
+
+Écrivons $S=\im\rho_t$, $F=\im\sigma_t$. En comprimant les densités de
+longueur finie de l'autre histoire et en passant à la limite, on trouve
+\[
+      P_S\sigma_t P_S=P_S/s,\qquad P_F\rho_tP_F=P_F/s .
+\]
+La première compression impose $\dim S\le\dim F$, et la seconde
+l'inégalité inverse. Les rangs sont donc égaux, disons $r\le k$, le passé pouvant finir par un
+bloc $A$. Si $r=k$, le support après ce bloc est le secteur entier, ce qui
+contredit le lemme~\ref{tn:sing} par isométrie du bloc suivant.
+
+Reste $k=3,\ r=2$. Conditionnons sur un dernier bloc $A$ d'image $R$
+et posons $\tau=P_R\sigma_tP_R/p$. L'application $P_R/\sqrt p$ est
+isométrique sur $F$ et transporte $\sigma_t$ sur $\tau$. Sur $R$, les
+deux densités $\rho_t,\tau$ se compriment sur le support l'une de l'autre
+en $I/3$ sur ce support. Pour la seconde compression, on utilise
+$\rho_t=P_R\rho_tP_R$. Par entrelacement, les spectres sont
+$(2/3,1/3,0)$. Les deux plans supports se coupent suivant leur droite
+propre commune de valeur $1/3$. En effet, sur l'autre plan, la forme
+$\rho_t-I_R/3$ est identiquement nulle. Dans le quotient par son noyau,
+de signature $(1,1)$, l'image du plan a dimension au plus un. Le plan
+contient donc le noyau. Les deux plans sont distincts et le raisonnement
+est symétrique.
+
+Notons $E$ et $G$ les droites propres de valeurs $1/3$ et $2/3$.
+À une coupure quelconque, $E(\rho_t)\perp G(\sigma_t)$ et
+$G(\rho_t)\perp E(\sigma_t)$. Pour le voir, prolongeons jusqu'au prochain
+$A$, presque sûrement présent. Le produit normalisé transporte les
+droites passées en avant, son adjoint les droites futures en arrière.
+Le produit scalaire se calcule donc à l'arrivée en projetant la droite
+future sur $R$, où l'orthogonalité vient d'être établie.
+
+Par indépendance des deux histoires, les espaces engendrés essentiellement
+par les droites passées $E,G$ sont chacun orthogonaux à l'espace futur
+de l'autre valeur. Les deux espaces futurs engendrent $K$ car la moyenne
+est $I/s$. Les deux espaces passés sont donc en somme directe. Les
+opérateurs positifs $\mathbb E P_{E(\rho_t)}/3$ et $2\mathbb E P_{G(\rho_t)}/3$,
+les moyennes étant prises sur les histoires seules, ont ces espaces pour
+images et leur somme vaut $I/s$. Ils commutent, et leurs images sont
+disjointes. Chacun vaut donc $1/s$ fois la projection sur son image.
+L'espace passé de $E$ a dimension $s/3=3$. Tout bloc le transporte dans
+l'espace correspondant à la date suivante. Les unitaires restreints
+sont alors unitaires par égalité des dimensions. Partir de la moyenne
+des projecteurs $P_E$, la trace normalisée sur ces trois dimensions,
+réalise chaque loi requise par isométrie sur les droites. C'est le cas
+$k=1$ déjà exclu.
+\end{proof}
+
+
+
+\paragraph{Passage aux rayons.}
+À la coupure $t$, notons $\mathcal P_t$ et $\mathcal F_t$ les supports compacts des
+lois des rayons passés et futurs, respectivement. Leurs projecteurs ont
+pour moyenne $I/s$. Tous les représentants de rayons seront unitaires.
+Pour toute lettre permise, $M/\sqrt{w_M}$ transporte $\mathcal P_{t-1}$ dans
+$\mathcal P_t$ et son adjoint transporte $\mathcal F_t$ dans $\mathcal F_{t-1}$, en conservant
+les normes sur ces familles. Cela résulte des mises à jour, de la
+positivité de la probabilité de chaque lettre et de la continuité.
+
+Dans le secteur $R=R_{t,j}$, posons $Q_R=P_R$ et
+\[
+ \mathcal L_R=(A_{t,j}/\sqrt p)\mathcal P_{t-1},\qquad
+ \mathcal R_R=(Q_R/\sqrt p)\mathcal F_t .
+\]
+Avec les lois images, on a dans les deux familles
+$\mathbb E P_x=I_R/k$, où $P_x=xx^*$. De plus
+\begin{equation}\label{tn:mut}
+          |\langle x,y\rangle|^2=1/k
+           \quad(x\in\mathcal L_R,\ y\in\mathcal R_R).
+\end{equation}
+En effet, la compression à la coupure donne $1/s$ avant division par $p$
+et le rayon $x$ appartient à $\mathcal P_t$ et est porté par $R$.
+La norme du projeté $Q_R y$ vaut $\sqrt p$ sur $\mathcal F_t$, puisque
+$\|Q_R y\|=\|A_{t,j}^* y\|$.
+Pour tout chemin normalisé $T:R\longrightarrow R'$, on a
+\begin{equation}\label{tn:transport}
+ T\mathcal L_R\subseteq\mathcal L_{R'},\qquad
+ T^*\mathcal R_{R'}\subseteq\mathcal R_R,\qquad
+ \|Tx\|=\|T^*y'\|=1
+ \quad(x\in\mathcal L_R,\ y'\in\mathcal R_{R'}).
+\end{equation}
+Pour l'adjoint, la projection sur $R'$ est absorbée par l'adjoint du
+dernier bloc. En renversant le temps et en prenant les adjoints, les
+rôles des deux familles s'échangent. L'identification du secteur $R$
+avec le secteur renversé est l'isométrie $A_{t,j}^*|_R$. Les chemins
+renversés sont les adjoints sous ces identifications. Par exemple, pour
+deux blocs successifs $A_t,A_{t+1}$, l'adjoint du chemin est
+$Q_{R_t}A_{t+1}^*|_{R_{t+1}}/\sqrt p$. Après identification, cela donne
+$A_t^*|_{\im A_{t+1}^*}/\sqrt p$, le chemin du circuit renversé.
+
+\paragraph{Choix d'une suite récurrente.}
+Nous fixons une suite typique pour la loi invariante. Chaque configuration
+qualitative utilisée ci-dessous, si elle se produit, revient arbitrairement
+loin dans les deux sens. On applique ici la récurrence de Poincaré aux
+événements décrivant un mot fini d'indices, son rang, le nombre de rayons
+images ou dans ses fibres jusqu'aux seuils indiqués, la présence d'une
+base comme famille entière, de quatre rayons en position générale
+formant toute la famille avec des masses égales par paires, ou d'un
+test binaire de masse $1/2$ au sens ci-dessous. On inclut les deux sens du temps.
+
+Ces événements sont mesurables. Les lois conditionnelles sont des limites
+de lois de mots finis et leurs supports sont des compacts mesurables
+(rencontrer un ouvert équivaut à lui donner une masse positive).
+Pour les cardinalités, on peut imposer aux rayons distincts une distance
+au moins $1/n$, puis prendre la réunion en $n$. L'existence d'un test
+de masse $1/2$ se vérifie sur des boules compactes de matrices de rayon
+entier. Pour quatre rayons, on peut écrire la loi comme une somme de
+quatre masses de Dirac, les masses étant minorées par $1/n$. On n'utilise
+donc qu'une liste dénombrable de conditions, sans jamais demander la
+récurrence d'une valeur de valuation.
+
+\section{Tests binaires à une coupure}\label{tn:sec-binary}
+
+Sur une famille de rayons isotrope $\mathcal Y$ en dimension $m$, un
+\emph{test binaire} est la restriction à $\mathcal Y$ d'une fonction
+$f_H(y)=\tr(HP_y)$, $H=H^*$, qui y prend ses valeurs dans $\{0,1\}$.
+Sa masse est $b(f_H)=\tr H/m$. Cette quantité est indépendante de la
+matrice représentante. Il n'y a pas de condition de positivité sur $H$.
+Le mot isotrope signifie ici que la moyenne des projecteurs vaut $I/m$.
+
+\begin{lemma}[Finitude à une coupure]\label{tn:finite}
+Il existe au plus $2^{m^2}$ tests binaires distincts sur $\mathcal Y$.
+Toute application linéaire qui transporte des rayons en conservant la
+norme de leurs représentants permet de tirer les tests en arrière.
+\end{lemma}
+\begin{proof}
+On choisit parmi les $P_y$ une base réelle de leur enveloppe linéaire.
+Ses $m^2$ éléments au plus déterminent toute restriction. Le tiré en
+arrière par $D$ a pour matrice $D^*HD$.
+\end{proof}
+
+Un test sur $\mathcal R_R$ se relève à $\mathcal F_t$ par $Q_R/\sqrt p$ avec la
+même masse. De même un test sur $\mathcal L_R$ se relève à $\mathcal P_{t-1}$ par
+$A_{t,j}/\sqrt p$. Si $f$ est un test sur $\mathcal F_{t-1}$, fixons une
+colonne $j$ à la date $t$. Les deux tests sur $\mathcal F_t$ obtenus via les
+adjoints normalisés vérifient
+\begin{equation}\label{tn:rec}
+ b(f)=p\,b\bigl(f\circ(A_{t,j}^*/\sqrt p)\bigr)+
+      q\,b\bigl(f\circ(C_{t,j}^*/\sqrt q)\bigr).
+\end{equation}
+C'est l'identité de trace induite par la complétude de la colonne.
+Pour un test sur $\mathcal P_t$, on fixe une \emph{ligne} $j$ et l'on utilise
+$A_{t,j}/\sqrt p$ et $C_{t,\pi^{-1}(j)}/\sqrt q$, par complétude des
+images. Aucune loi de rayons conditionnée par une colonne fixe n'est
+supposée égale à la loi non conditionnée.
+
+\paragraph{Une valuation.}
+Fixons une valuation additive $v$ de $\mathbb R$ à valeurs dans
+$\mathbb Q\cup\{+\infty\}$ qui prolonge $v_2$. Il suffit de prendre la valuation
+de Gauss sur une base de transcendance sur $\mathbb Q$ puis de la prolonger
+à l'extension algébrique~\cite{weimann-roe}. En effet, dans une relation
+polynomiale minimale, deux termes au moins réalisent la plus petite
+valuation, ce qui donne une valeur rationnelle. Ainsi $v(p)=0$,
+$v(q)=1$, et $p$ a pour résidu $1$. Nous dirons qu'un nombre est
+\emph{entier pour $v$} si sa valuation est positive ou nulle. La notation
+$\bar z$ désigne alors son image dans le corps résiduel, de caractéristique
+deux. Seules des identités finies seront réduites.
+
+Pour chaque coupure, posons
+\[
+       \gamma_t=\min_{f\ {\rm binaire\ sur}\ \mathcal F_t} v(b(f)).
+\]
+Ce minimum est fini par le lemme~\ref{tn:finite} et le test constant $1$.
+L'identité~\eqref{tn:rec} donne $\gamma_{t-1}\ge\gamma_t$ et
+$\gamma_t\le0$. En particulier, sur tout le passé d'une coupure fixée
+les valuations ont déjà une borne inférieure commune.
+
+\paragraph{Chemins minoritaires.}
+Dans la suite, un chemin \emph{tout en $A$} utilise exclusivement des
+blocs $A$ entre les deux secteurs. Les indices sont libres. Considérons
+la condition suivante, dans le sens droit,
+\begin{equation}\tag{D}\label{tn:D}
+\begin{gathered}
+ \text{Il existe un chemin tout en $A$ de $R_a$ à $R_b$ tel que $T^*\mathcal R_{R_b}$}\\
+ \text{soit un singleton, ou, pour $k=3$, deux rayons dont l'un a au plus}\\
+ \text{deux antécédents dans $\mathcal R_{R_b}$.}
+\end{gathered}
+\end{equation}
+La condition
+gauche $(\mathrm G)$ est la même pour $T$ sur $\mathcal L_{R_a}$. Dans le cas de deux rayons, le lemme~\ref{tn:groups}
+ci-après établit trois faits utilisés dès maintenant. Les fibres sont
+détectables par des tests binaires. Une fibre singleton a masse $1/3$.
+Dans une fibre de deux éléments, chacun est détectable séparément et
+les deux masses sont égales.
+
+\begin{proposition}[Évaluation en un rayon]\label{tn:res}
+Si \eqref{tn:D} se produit de façon récurrente, alors, à toute coupure
+assez loin dans le passé, les masses des tests binaires sur $\mathcal F_t$
+sont entières pour $v$. Il existe un \emph{même} rayon $y_t\in\mathcal F_t$
+tel que $\overline{b(f)}=f(y_t)$ pour tous ces tests. Il en va de même
+dans chaque famille $\mathcal R_{R_{t,j}}$. Sous $(\mathrm G)$, la conclusion
+gauche vaut assez loin dans l'avenir.
+\end{proposition}
+\begin{proof}
+Développons \eqref{tn:rec} de $a$ à $b$ en choisissant les colonnes du
+chemin, y compris celle qui définit $R_a$. Chaque terme comportant un
+$C$ a valuation au moins $1+\gamma_b$. Sur la branche tout en $A$,
+l'application de $\mathcal F_b$ vers $\mathcal F_{a-1}$ est exactement
+\[
+                  y\longmapsto A_a^* T^*(Q_{R_b}y/\sqrt p).
+\]
+Ici $A_a^*$ est non normalisé, isométrique sur $R_a$.
+Si l'image est un seul point, prenons ce point pour $z$. Si elle en a
+deux, choisissons une fibre d'au plus deux éléments. Pour une paire,
+sa masse est le double d'une masse de test relevé à $\mathcal F_b$, donc sa
+valuation est au moins $1+\gamma_b$. Prenons pour $z$ l'image de l'autre
+fibre. Pour un singleton de masse $1/3$, prenons son image pour $z$,
+puisque le complément a masse $2/3$. Dans tous les cas, $z$ est
+indépendant de $f$ et
+\[
+      v\bigl(b(f)-p^{b-a+1}f(z)\bigr)\ge 1+\gamma_b .
+\]
+On en déduit $\gamma_{a-1}\ge\min(0,1+\gamma_b)$. En partant d'une
+coupure fixée et en franchissant vers le passé des occurrences disjointes,
+on atteint donc $0$ en un nombre fini de pas. Une occurrence supplémentaire
+donne l'évaluation commune annoncée. Elle se propage à toute coupure
+antérieure par \eqref{tn:rec}, puisque la branche $C$ disparaît dans le
+corps résiduel. Le relèvement des tests donne la conclusion sectorielle.
+Pour $(\mathrm G)$ on renverse le temps.
+\end{proof}
+
+\paragraph{La dimension six.}
+Si $k=2$, le lemme~\ref{tn:sing} fournit des chemins de rang un dans les
+deux sens. La proposition~\ref{tn:res} exclut un test de masse $1/2$
+de chaque côté sur sa demi-droite, donc partout par récurrence. Or
+les deux espaces engendrés par $P_x-I/2$ à gauche et à droite sont
+orthogonaux par~\eqref{tn:mut}, non nuls, dans un espace réel de dimension
+trois. L'un a dimension un. Ses projecteurs sont les deux extrémités
+d'un diamètre de la sphère de Bloch, puisque leurs différences au centre
+ont norme constante et moyenne nulle. Ils donnent un test de masse $1/2$.
+On retrouve ainsi, pour $p=1/3$, le théorème~\ref{rt:no-rank-two}.
+La suite concerne donc exclusivement $k=3$ et $s=9$.
+
+
+
+\paragraph{Localisation de l'argument.}
+La conclusion de la proposition~\ref{tn:res} n'identifie pas la loi réelle
+à une masse de Dirac. Elle affirme seulement qu'après réduction,
+l'intégration de \emph{tous} les tests binaires est une même évaluation.
+En particulier, deux indicatrices disjointes de masses égales ont
+nécessairement toutes deux le résidu zéro. Ce sera le point décisif pour
+les paires de rayons isolés.
+
+
+\section{Ce que voit un plan}\label{tn:sec-geo}
+
+Un \emph{triplet coplanaire} désigne trois rayons distincts dans un plan
+vectoriel complexe. Une famille sans tel triplet est dite en position
+générale. Nous appelons \emph{cercle} une partie d'un cercle de phases
+qui contient au moins trois points. Les phases n'ont aucune obligation
+de remplir le cercle.
+
+\begin{lemma}[Deux groupes de rayons]\label{tn:groups}
+Une famille isotrope $\mathcal Y$ de $\mathbb C^3$ admet la représentation
+\begin{equation}\label{tn:split}
+  \mathcal Y=Y_1\cup Y_2,\qquad
+  Y_i=\bigl\{[\sqrt{r_i}\,e_i+
+       e^{\mathrm i\theta}\sqrt{1-r_i}\,e_3]\ \big|\ \theta\in\Theta_i\bigr\},
+ \qquad \frac1{r_1}+\frac1{r_2}=3
+\end{equation}
+dans une base orthonormée, dès que l'une des hypothèses suivantes est vérifiée.
+\begin{enumerate}
+\item Une application de rang deux préservant les normes sur
+$\mathcal Y$ envoie cette famille sur exactement deux rayons.
+Les $Y_i$ sont alors les deux fibres.
+\item La famille opposée au sens de \eqref{tn:mut} possède un triplet
+coplanaire. On peut alors prendre $e_1,e_2$ dans son plan.
+\end{enumerate}
+Les masses $m_i=1/(3r_i)$ sont détectables par des tests binaires.
+Chaque groupe est soit un singleton de masse $1/3$, soit une paire de
+points opposés en phase, de masses égales et séparément détectables,
+soit un cercle.
+\end{lemma}
+\begin{proof}
+Dans le premier cas, notons $D$ l'application et choisissons $e_3$
+dans son noyau. Les projections des deux fibres sur $e_3^\perp$ sont
+portées par deux droites, car la restriction de $D$ y est injective.
+Leurs moyennes pondérées de projecteurs non normalisés somment à
+$I_{e_3^\perp}/3$. Deux droites suffisant à une telle résolution en
+dimension deux sont orthogonales, comme on le voit en formant la
+matrice carrée des deux colonnes pondérées. La norme $\|Dy\|=1$ fixe
+le module de la coordonnée sur chacune de ces droites.
+
+Dans le second cas, notons $U$ le plan du triplet. Ses trois projecteurs
+sont indépendants dans $\operatorname{Herm}(U)$. Une dépendance serait affine par la
+trace et trois points distincts de la sphère des projecteurs ne sont
+pas alignés. Par~\eqref{tn:mut}, les compressions $P_U P_y P_U$ sont donc
+sur une droite affine $I_U/3+\mathbb R H$ avec $0\ne H=H^*$. De rang
+un et de moyenne $I_U/3$, elles prennent au moins deux valeurs.
+En diagonalisant $H$, on voit que la droite rencontre le bord positif
+en deux matrices de rang un portées par deux axes distincts, et en
+aucune autre. On obtient encore \eqref{tn:split}.
+
+Dans les deux cas, la moyenne diagonale donne $m_i r_i=1/3$.
+La fonction $|\langle e_i,y\rangle|^2/r_i$ est l'indicatrice de $Y_i$.
+Si $r_i<1$, la moyenne des phases dans $Y_i$ est nulle par la position
+$(i,3)$ de la moyenne. Deux phases seulement sont alors opposées et
+équiprobables. Après ajustement d'une phase de la base, les deux tests
+individuels sont
+\[
+   \frac12\left(\frac{|y_i|^2}{r_i}\ \pm\
+         \frac{\operatorname{Re}(\overline y_i y_3)}
+              {\sqrt{r_i(1-r_i)}}\right).
+\]
+Enfin $r_i=1$ donne un singleton, de masse $1/3$.
+\end{proof}
+
+\begin{corollary}\label{tn:two}
+Pour tout chemin de rang deux, au moins l'une des images
+$T\mathcal L_R$, $T^*\mathcal R_{R'}$ contient exactement deux rayons.
+\end{corollary}
+\begin{proof}
+Les familles engendrent tout leur espace. Si la première image contient
+au moins trois rayons, ils donnent un triplet dans $U=\im T$.
+Dans le second cas du lemme~\ref{tn:groups}, les projections de $\mathcal R_{R'}$
+sur $U$ sont portées par deux axes. Or $T^*$ annule $U^\perp$.
+\end{proof}
+
+\paragraph{Conséquences géométriques.}
+Dans \eqref{tn:split}, tout plan contenant un triplet est le plan d'un
+groupe circulaire. En effet, deux des trois rayons appartiennent au
+même groupe et engendrent son plan, qui ne contient aucun rayon de
+l'autre groupe. Si les deux groupes sont des cercles, tout $x$ de la
+famille opposée vérifie $x_1\overline{x_3}=x_2\overline{x_3}=0$.
+Cela résulte de la constance des recouvrements en trois phases
+distinctes. L'isotropie exige un $x$ dont la troisième coordonnée ne
+s'annule pas. Ce rayon est $[e_3]$, d'où $1-r_1=1-r_2=1/3$.
+Les deux cercles ont donc masse $1/2$. La famille opposée est contenue
+dans la réunion de l'axe $[e_3]$ et de son plan orthogonal.
+
+Si une famille contient un triplet dans $U$ et l'axe $U^\perp$, les
+deux groupes de la famille opposée ont aussi masse $1/2$. En effet
+$|\langle e_3,y\rangle|^2=1/3$ impose $r_1=r_2=2/3$ dans la base adaptée
+à $U$. Cette conclusion vaut même en présence d'autres rayons.
+
+Enfin, pour une famille en position générale, le premier cas du
+lemme~\ref{tn:groups} ne laisse que deux possibilités. Trois rayons forment
+une base orthonormée de masses $1/3$. Quatre rayons sont répartis en
+deux paires de masses égales au sein de chaque paire, avec quatre tests
+individuels. Plus généralement, les projecteurs de quatre rayons en
+position générale sont indépendants. Une congruence ramenant les trois
+premiers aux axes rend le quatrième non diagonal.
+
+\begin{lemma}[Transport des groupes]\label{tn:move}
+Supposons que les familles de départ et d'arrivée d'une application
+linéaire préservant les normes sur la première aient chacune, dans
+\eqref{tn:split}, un cercle et une paire ou deux cercles. Chaque groupe de
+départ est envoyé dans un seul groupe d'arrivée. Si la source a un
+cercle et une paire et que l'application est de rang au plus deux,
+les deux points de la paire arrivent dans le même groupe, y compris
+lorsqu'on distingue individuellement les deux points d'une paire cible.
+\end{lemma}
+\begin{proof}
+Sur le plan d'un cercle, une restriction de rang deux conserve un
+triplet et envoie tout ce cercle dans un cercle d'arrivée. Une restriction
+de rang un donne un seul rayon. Si l'application est inversible et que
+les deux familles ont un cercle et une paire, la paire reste hors du plan
+du cercle, donc dans la paire d'arrivée.
+
+Il faut préciser le cas inversible d'une source à un cercle et une
+paire vers une cible à deux cercles. Les deux points hors du premier
+plan vont nécessairement dans le second groupe. Pour le rang deux,
+si le plan image contient un triplet de la cible, toute l'image est
+dans le groupe circulaire correspondant. Sinon, il y a seulement deux
+rayons images. La restriction au plan du cercle source est de rang un.
+Écrivons ce plan $\langle e_1,e_3\rangle$ et l'application $D$.
+La constance des normes en trois phases donne $De_1\perp De_3$.
+Comme ils sont colinéaires, l'un est nul. Si $De_1=0$, les vecteurs
+$De_2,De_3$ sont indépendants, et les deux points de la paire ont deux
+images distinctes, distinctes aussi du rayon $[De_3]$. C'est impossible.
+Donc $De_3=0$, et la paire a un seul rayon image. Le cas de rang un
+est immédiat.
+\end{proof}
+
+\noindent
+La distinction entre un cercle entier et ses rayons est essentielle.
+Le transport peut envoyer deux points distincts sur deux rayons
+différents d'un même cercle.
+
+\section{Le premier terme vu depuis une coupure}\label{tn:sec-cut}
+
+Pour un test $h$ sur une famille gauche $\mathcal L_{R_{t,j}}$, partons de
+$f=h\circ (A_{t,j}/\sqrt p)$ sur $\mathcal P_{t-1}$. Sa masse est $m=b(h)$.
+Choisissons une ligne à chaque date antérieure. En remontant le temps,
+suivons les blocs dominants de ces lignes jusqu'à la première rencontre
+d'un $A$, à la date $u<t$. Écrivons $c_{u,t}$ pour la masse sur le
+secteur de ce $A$ du test $h\circ T_{u,t}$, où le chemin entre $u$ et
+$t$ comprend les blocs dominants intermédiaires puis le bloc $A_{t,j}$.
+Pour toute coupure $U<t-1$, la version gauche de \eqref{tn:rec} donne
+\begin{equation}\label{tn:cut}
+ m=\sum_{u=U+1}^{t-1}p q^{t-1-u}c_{u,t}
+               +q^{t-1-U}b_{U,t}.
+\end{equation}
+Le reste $b_{U,t}$ est la masse d'un test binaire sur $\mathcal P_U$, obtenu
+en ne prenant que les blocs dominants jusqu'à cette coupure. Les lignes
+peuvent changer avec $t$ et avec l'expérience. Pour $U$ fixé, il n'y a
+que $2^{81}$ valeurs possibles au plus pour $b_{U,t}$.
+
+\begin{lemma}[Premier terme]\label{tn:digit}
+Sur une demi-droite $t\le t_0$, considérons des tests et des choix de
+lignes tels que $v(m),v(c_{u,t})\ge\delta$ pour tout $u<t$, avec un même
+$\delta$. À l'exception d'au plus $2^{81}$ dates, pour tous ces choix,
+\[
+                        v(m-pc_{t-1,t})>\delta .
+\]
+\end{lemma}
+\begin{proof}
+Choisissons à chaque date exceptionnelle un témoin et plaçons $U$
+avant un nombre fini quelconque de ces témoins, avec $U<t-1$ pour chacun. Dans \eqref{tn:cut}, tous
+les termes de la somme autres que le premier rencontré ont valuation
+au moins $\delta+1$. Il vient donc
+\[
+              v(b_{U,t})=\delta-(t-1-U).
+\]
+Des dates distinctes donnent des valeurs distinctes à la même coupure.
+Le lemme~\ref{tn:finite} donne la borne annoncée.
+\end{proof}
+
+\begin{lemma}[Deux groupes de même masse]\label{tn:half}
+Il est impossible que, sur toute une demi-droite $t\le t_0$, chaque
+famille gauche soit formée d'un cercle et d'une paire ou de deux
+cercles, les deux groupes ayant masse $1/2$.
+\end{lemma}
+\begin{proof}
+Prenons pour $h$ l'indicatrice de l'un des deux groupes à la date $t$.
+D'après le lemme~\ref{tn:move}, $c_{u,t}\in\{0,1/2,1\}$.
+Montrons que des retours confondant les deux groupes doivent exister à
+des dates finales arbitrairement négatives.
+
+Conditionnons le passé sur le dernier bloc $A_{t,j}$. La variable
+binaire $h$ du rayon limite est mesurable par rapport au passé et de
+moyenne $1/2$. Regardons, pour une histoire donnée, les fenêtres $[u,t]$ dont la
+\emph{première} lettre, à la date $u<t$, est un $A$. Il y en a presque
+sûrement d'arbitrairement longues. Conditionnellement aux lettres d'une
+telle fenêtre, le passé strictement antérieur à $u$ garde sa loi initiale.
+Le rayon en $u$ a donc la loi isotrope du secteur prescrit, et la moyenne
+conditionnelle de $h$ se calcule en le transportant par le chemin entier
+de $u$ à $t$. Si tous les chemins depuis les secteurs antérieurs
+permutaient les groupes, ces moyennes vaudraient $1/2$. Or les espérances
+conditionnelles sur les fenêtres de longueurs croissantes convergent
+presque sûrement vers $h$, donc aussi le long de cette sous-suite.
+Une variable binaire ne peut valoir $1/2$ presque sûrement. Il existe donc un chemin
+qui confond les groupes. En le décomposant aux occurrences de $A$,
+on trouve un retour entre deux $A$ successifs qui confond les groupes.
+En partant de dates arbitrairement négatives, on obtient de tels retours
+à des dates finales arbitrairement négatives.
+
+À chacune de ces dates finales $t$, choisissons les lignes du retour et
+prolongeons-les vers le passé. Soit $u_t$ la première date rencontrée
+en remontant pour laquelle $c_{u_t,t}\ne1/2$. On peut retenir autant
+de $u_t$ distincts que souhaité. Pour un choix fini, plaçons $U$ avant
+eux tous et soustrayons de \eqref{tn:cut} l'identité constante de valeur
+$1/2$. Le premier écart vaut $\pm1/2$ et les suivants sont nuls ou
+de même valuation. Il s'ensuit
+\[
+          v(b_{U,t}-1/2)=U-u_t-1 .
+\]
+C'est impossible pour plus de $2^{81}$ dates $u_t$ distinctes.
+\end{proof}
+
+
+\paragraph{Pourquoi une seule coupure suffit.}
+Le nombre de valeurs de $b_{U,t}$ est borné pour $U$ fixé. Aucune borne
+sur la réunion de ces ensembles lorsque $U$ varie n'intervient. Dans les
+deux preuves, on choisit d'abord un nombre fini d'expériences, puis une
+coupure antérieure à tous les termes que l'on veut distinguer. Aucune
+convergence de série dans un corps valué n'est utilisée.
+
+
+\section{Exclusion des configurations restantes}\label{tn:sec-end}
+
+\paragraph{Choix du sens du temps.}
+Si $(\mathrm G)$ ne se produit jamais, toute image gauche d'un chemin
+tout en $A$ de rang deux contient au moins trois rayons. En effet, si
+elle en contenait deux, prolongeons le chemin à son début depuis
+n'importe quel secteur plus ancien, toujours avec des $A$. Le chemin
+prolongé a encore rang deux, puisque le rang un donnerait $(\mathrm G)$.
+Son image gauche est incluse dans
+la première. Elle a encore deux rayons car la famille de départ engendre
+son secteur et le rang vaut deux. Les deux fibres
+ont chacune au moins trois éléments par absence de $(\mathrm G)$. Le
+lemme~\ref{tn:groups} impose deux cercles à la source, chacun de masse
+$1/2$. Cela vaut pour tous les secteurs suffisamment anciens et contredit
+le lemme~\ref{tn:half}. Le raisonnement renversé vaut pour \eqref{tn:D}.
+
+Il existe un chemin tout en $A$ singulier par le lemme~\ref{tn:sing}.
+Le rang un donnerait les deux conditions et le rang deux donne une
+image de deux rayons par le corollaire~\ref{tn:two}. Au moins l'une des
+deux conditions est donc réalisée. Quitte à renverser le temps, supposons
+\eqref{tn:D}. Par récurrence et la proposition~\ref{tn:res}, sur une demi-droite
+$t\le t_0$ les tests binaires droits ont tous pour résidus leurs valeurs
+en un même rayon de chaque famille.
+
+Il en résulte trois exclusions à droite, valables partout par récurrence
+des configurations. Sur la famille droite complète
+comme sur la famille droite d'un secteur, aucun test ne peut avoir masse
+$1/2$, de valuation $-1$. Une base donnerait
+trois tests disjoints de masse $1/3$, tous de résidu $1$. Quatre rayons
+en position générale répartis en deux paires égales en masse au sein de
+chaque paire sont également impossibles. Les quatre tests individuels
+existent et l'évaluation en un seul rayon ne peut respecter les égalités
+dans les deux paires. Si $(\mathrm G)$ se produit, les mêmes exclusions
+valent à gauche. La récurrence ne porte ici que sur l'existence de ces
+figures, jamais sur la valeur numérique de leurs paramètres.
+
+\paragraph{Le rang un immédiat.}
+Il est impossible. En effet, il entraînerait les deux conditions.
+Pour un tel chemin $T=A_{t+1,i}|_R/\sqrt p$, écrivons
+$T^*T=3P_y$ avec $y\in\mathcal R_R$, par \eqref{tn:transport} et la trace.
+Puisque $3p=1$,
+$Q_R A_{t+1,i}^* A_{t+1,i}|_R=P_y$. Posons $C=C_{t+1,i}$. L'application
+\[
+            D=\frac{Q_R C^*}{\sqrt{p q}}
+\]
+envoie $\mathcal F_{t+1}$ dans $\mathcal R_R\cap y^\perp$ en conservant les normes.
+En effet $Cy=0$, et la moyenne des projecteurs images vaut
+\[
+                  \frac{DD^*}{9}=\frac{I_R-P_y}{2}.
+\]
+Si $\mathcal R_R\cap y^\perp$ contient trois rayons, la présence de l'axe $y$
+force deux groupes de masse $1/2$ à gauche, par la section~\ref{tn:sec-geo}.
+Sinon les images donnent exactement deux rayons orthogonaux de masses
+$1/2$ d'après cette moyenne. Le tiré en arrière de l'un de leurs
+projecteurs est un test de masse $1/2$ sur $\mathcal F_{t+1}$. Les deux
+possibilités sont exclues.
+
+\paragraph{Les familles qui ont un triplet.}
+Si $(\mathrm G)$ est absente, chaque famille gauche contient un triplet.
+Il suffit de faire arriver dans son secteur un chemin tout en $A$
+contenant une singularité plus ancienne, possible par le
+lemme~\ref{tn:sing} et la liberté des indices. Ce chemin a rang deux, et
+son image gauche contient au moins trois rayons par le choix du sens
+du temps.
+
+Si $(\mathrm G)$ est présente et que la famille droite contient un
+triplet, alors la gauche est répartie en deux groupes d'après le
+lemme~\ref{tn:groups}. Elle ne peut être une base ni deux paires, donc elle
+contient également un triplet. Par conséquent, dans tous les cas, une
+famille gauche en position générale ne peut être accompagnée que d'une
+famille droite en position générale, et cette possibilité exige
+$(\mathrm G)$.
+
+Supposons maintenant qu'il y ait un triplet à gauche, dans un plan $U$.
+La famille droite se répartit selon \eqref{tn:split}. Les exclusions à
+droite écartent la base, les deux paires et les deux cercles. Il reste
+un cercle accompagné d'un singleton ou d'une paire. La famille droite
+a donc elle aussi un triplet. Notons $a$ la masse de son cercle,
+et choisissons $e_1,e_2\in U$ comme dans le lemme~\ref{tn:groups}, le
+cercle droit étant le premier groupe. Pour tout $x$ de la famille
+gauche, la constance du recouvrement avec les phases de ce cercle donne
+\[
+      x_1\overline{x_3}=0,\qquad
+      r_1 |x_1|^2+(1-r_1)|x_3|^2=1/3,\qquad r_1=1/(3a).
+\]
+Sur $U$, on a donc $|x_1|^2=a$. Hors de $U$, on a $x_1=0$.
+Par la moyenne sur $e_1$, la masse $c$ du triplet et de tous les
+autres rayons gauches de $U$ vérifie
+\begin{equation}\label{tn:bridge}
+                              ac=1/3 .
+\end{equation}
+Les rayons gauches hors de $U$ forment le second groupe dans le plan
+$\langle e_2,e_3\rangle$. Ils existent par isotropie. Leurs modules
+sont fixés par les équations précédentes et leurs phases ont une
+moyenne nulle si les deux coordonnées sont non nulles.
+
+Si le second groupe droit est un singleton, $a=2/3$, donc $c=1/2$.
+Le groupe gauche hors de $U$ a aussi masse $1/2$, donc au moins deux
+rayons. Si le second groupe droit est une paire, $1/3<a<2/3$.
+Le groupe gauche hors de $U$ ne peut être un singleton, car alors
+$c=2/3$ et $a=1/2$ serait une masse binaire interdite à droite. Il
+ne peut être un autre cercle, car deux cercles à gauche imposeraient
+un axe et son plan orthogonal à droite. Or dans \eqref{tn:split} avec un
+cercle et une paire, le seul plan de triplet est celui du cercle et
+aucun des deux points de la paire n'en est l'axe orthogonal. Ainsi
+il s'agit d'une paire.
+
+\paragraph{La contrainte arithmétique locale.}
+Nous avons obtenu la liste suivante, où les lettres désignent des
+secteurs entiers et où le mot cercle conserve le sens donné plus haut.
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{c@{\qquad}l@{\qquad}l}
+\hline
+ & Famille gauche & Famille droite\\ \hline
+$\mathsf P$ & Position générale & Position générale\\
+$\mathsf H$ & Deux groupes de masse $1/2$ & Cercle et axe\\
+$\mathsf C$ & Cercle et paire & Cercle et paire\\ \hline
+\end{tabular}
+\end{center}
+Le type $\mathsf C$ correspond, des deux côtés, à la classe $\mathsf C$ du
+chapitre~\ref{chap:weighted-rays}.
+Dans $\mathsf H$, le premier groupe gauche est un cercle et l'autre une
+paire ou un cercle. Dans $\mathsf C$, écrivons les masses des composantes
+en distinguant chacun des deux points isolés,
+\[
+    \text{à droite}\quad(a,h,h),\qquad
+    \text{à gauche}\quad(c,\ell,\ell),\qquad
+    h=(1-a)/2,\qquad \ell=(1-c)/2 .
+\]
+Sur la demi-droite $t\le t_0$, les deux tests individuels droits sont
+disjoints et de même masse. L'évaluation de la proposition~\ref{tn:res}
+leur donne nécessairement à tous deux le résidu zéro. Ainsi
+\[
+   v(h)>0,\quad v(a-1)>1,\quad v(a)=0.
+\]
+Par \eqref{tn:bridge}, $c=1/(3a)$, et $3a-1=2+3(a-1)$ a valuation
+exactement un. Nous obtenons donc
+\begin{equation}\label{tn:units}
+             v(c)=0,\qquad v(1-c)=1,\qquad v(\ell)=0 .
+\end{equation}
+Les masses des deux points isolés gauches sont donc des unités de
+l'anneau de valuation. Tout ceci a été déduit sur la \emph{même}
+demi-droite, en n'appliquant la proposition~\ref{tn:res} qu'à droite.
+
+\paragraph{Chemins issus de $\mathsf P$.}
+Un chemin de $\mathsf P$ vers $\mathsf H$ ou $\mathsf C$ ne peut être inversible,
+car son adjoint enverrait un triplet droit dans une famille en position
+générale. Au rang deux, son image gauche ne peut se réduire à deux
+rayons. Le lemme~\ref{tn:groups} imposerait une base ou deux paires à la
+source, interdites puisque $\mathsf P$ exige $(\mathrm G)$. Elle est donc
+contenue dans un seul cercle de la cible. Au rang un elle est un point.
+Tout test indicateur d'un groupe à la cible ou d'un point isolé de
+$\mathsf C$ devient par conséquent constant sur une telle source.
+
+\paragraph{Disparition de $\mathsf H$.}
+À une cible $\mathsf H$, appliquons le lemme~\ref{tn:digit} à l'indicatrice
+d'un groupe gauche avec $\delta=-1$. En effet, pour tous les chemins
+venant de dates plus anciennes, le lemme~\ref{tn:move} et le paragraphe
+précédent ne permettent que les masses
+\[
+          0,\quad 1,\quad 1/2,\quad c_{\rm source},\quad
+          1-c_{\rm source},
+\]
+les deux dernières concernant $\mathsf C$. D'après \eqref{tn:units}, seule
+la valeur $1/2$ a valuation $-1$, et elle exige une source $\mathsf H$.
+Hors d'un nombre fini de dates, toute cible $\mathsf H$ exige donc que
+\emph{tous} les secteurs immédiatement antérieurs soient $\mathsf H$,
+puisque la ligne du premier retour est libre. Si de telles cibles
+existaient arbitrairement loin dans le passé, on pourrait partir de
+l'une d'elles avant toutes les exceptions et remonter indéfiniment.
+C'est impossible par le lemme~\ref{tn:half}. Quitte à diminuer $t_0$,
+il ne reste plus de secteur $\mathsf H$.
+
+\paragraph{Disparition de $\mathsf C$.}
+À une cible $\mathsf C$, appliquons le lemme~\ref{tn:digit} aux deux tests
+des points isolés gauches, avec $\delta=0$. Tous les coefficients sont
+entiers pour $v$, car une source $\mathsf P$ donne une constante et une
+source $\mathsf C$ donne une somme de masses $c,\ell,\ell$, d'après le
+lemme~\ref{tn:move} et le fait qu'un chemin inversible conserve le cercle
+et permute les deux isolés. Dans le cas singulier, le cercle source est
+envoyé dans le cercle cible ou sur un point, et la paire source ne se
+sépare pas entre les composantes. Les deux affirmations restent vraies
+si le plan image est celui du cercle cible.
+
+Hors des dates exceptionnelles, chaque chemin immédiat vers cette cible
+doit donc apporter une masse de valuation nulle à \emph{chacun} des deux
+points, puisque $v(\ell)=0$. Une source $\mathsf P$ envoie tous ses rayons dans une même
+composante. Pour une source $\mathsf C$ et un chemin singulier, le même
+obstacle apparaît après réduction. La paire
+source réunie a masse $2\ell_{\rm source}$ de valuation un, et seul
+le cercle source peut apporter une masse inversible à un point isolé.
+Les deux tests ne peuvent donc pas avoir simultanément un résidu non nul. Tout chemin immédiat arrivant à une telle
+cible est donc inversible et vient de $\mathsf C$. En remontant depuis
+une occurrence assez ancienne, on obtiendrait une demi-droite entière
+de compressions inversibles, contrairement au lemme~\ref{tn:sing}.
+On peut encore diminuer $t_0$ pour écarter $\mathsf C$.
+
+\paragraph{Fin de la démonstration.}
+Tous les secteurs restants seraient $\mathsf P$. Un chemin immédiat
+singulier ne peut avoir rang un, comme on l'a vu. Au rang deux, le
+corollaire~\ref{tn:two} et le lemme~\ref{tn:groups} imposeraient, d'un côté
+ou de l'autre, une base ou deux paires, toutes deux exclues.
+C'est la dernière contradiction au lemme~\ref{tn:sing}.
+
+Ainsi $s=3,6,9$ sont impossibles. Une borne uniforme $s_n(B)\le11$
+donnerait par la première section une dimension traciale $s\le11$
+multiple de trois. Enfin $s_n$ est croissante au sens large, par
+restriction aux préfixes. Cela prouve le théorème~\ref{tn:main}.
+
+\paragraph{Ce qui reste.}
+Avec le corollaire~\ref{geo:real-bound}, le coût complexe et le coût
+réel du cycle de poids $1/3,2/3$ sont maintenant tous deux au moins
+douze. Nous ne savons pas si douze dimensions complexes suffisent.
+La preuve passe par la compacité et la récurrence de Poincaré ; elle
+ne fournit aucune longueur interdite explicite. Le
+corollaire~\ref{geo:robust} vaut donc, pour $b=3$, en toute dimension
+$s\le11$, toujours sans constante explicite. Pour $p=1/b$ avec $b\ge4$, les
+secteurs de la dimension $3b$ sont encore de dimension trois, mais la
+preuve emploie $3p=1$ et $v(q)=1$ ; nous ne l'avons pas adaptée.
+
 
 % Transition éditoriale vers le livre suivant.
 \needspace{10\baselineskip}
@@ -19696,6 +20615,10 @@ Quantum \textbf{2} (2018), 54, notamment section IV.
 J. Bourgain, F. A. Grünbaum, L. Velázquez et J. Wilkening,
 \emph{Quantum recurrence of a subspace and operator-valued Schur functions},
 \url{https://arxiv.org/abs/1302.7286}.
+\bibitem{weimann-roe}
+M. Weimann et J. Roé, \emph{A short introduction to valued fields},
+corollaires 2.4 et 3.4, section 4.1,
+\url{https://weimann.users.lmno.cnrs.fr/Valued_Fields.pdf}.
 \end{thebibliography}
 
 
