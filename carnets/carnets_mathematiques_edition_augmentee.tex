@@ -19775,6 +19775,245 @@ $a+2b-1$ symboles, et la construction atteint cette borne.
 Avec $a+b$ coordonnées, une par écrivain, $a+b$ symboles suffisent.
 Deux événements peuvent ne point commuter sans que le second exige la conservation du premier. Connaître ce qu'est devenu un objet n'est pas encore connaître ce dont il aurait pu se passer pour le devenir. L'ordre d'une histoire et l'ordre de son oubli expriment deux nécessités distinctes. Nous n'avons établi ici cette distinction que dans un modèle fini, avec des observations prescrites et un journal de restauration ; sa relation aux contraintes d'énergie du chapitre précédent reste une autre question.
 
+\chapter{Nombres congruents dans les classes cinq et sept modulo huit}
+\label{chap:congruents}
+\providecommand{\Sha}{\mbox{\font\carnetsha=wncyr10\carnetsha SH}}
+
+Un entier $n\ge1$ est \emph{congruent} s'il est l'aire d'un triangle
+rectangle à côtés rationnels. C'est le cas si et seulement si la courbe
+\[
+                     E_n:\ y^2=x^3-n^2x
+\]
+a un rang de Mordell--Weil positif. Retirer un facteur carré ne change
+pas la question ; on peut supposer $n$ sans facteur carré. Pour
+$n\equiv5,6,7\pmod 8$, le signe de l'équation fonctionnelle vaut $-1$.
+Nous ne regardons que les classes $5$ et $7$ : retirer un facteur carré
+impair n'y change pas la classe, puisqu'un carré impair vaut $1$ modulo
+huit. La conjecture de parité prédit donc que \emph{tout} entier de ces
+deux classes est congruent. Ce chapitre rassemble ce que l'on peut en
+dire sans conjecture : ce que coûterait un contre-exemple, les
+progressions arithmétiques que l'on sait traiter, et une vérification
+finie jusqu'à $1\,100\,000$.
+
+\section{Ce que coûterait un contre-exemple}
+
+Notons $\Sha$ le groupe de Tate--Shafarevich de $E=E_n$ sur
+$\mathbb Q$, $r$ le rang de $E(\mathbb Q)$ et, pour tout premier $\ell$,
+\[
+ r_\ell=\operatorname{corang}_{\mathbb Z_\ell}
+        \operatorname{Sel}_{\ell^\infty}(E/\mathbb Q).
+\]
+
+\begin{theorem}[Un contre-exemple remplit $\Sha$]\label{cn:sha}
+Soit $n\equiv5$ ou $7\pmod 8$. Si $n$ n'est pas congruent, alors
+$\Sha(E_n/\mathbb Q)$ contient un sous-groupe isomorphe à
+$\mathbb Q/\mathbb Z$. Autrement dit, la finitude de
+$\Sha(E_n/\mathbb Q)[\ell^\infty]$ pour un seul premier $\ell$ suffit à
+rendre $n$ congruent.
+\end{theorem}
+
+\begin{proof}
+Dans ces classes, $w(E_n/\mathbb Q)=-1$ \cite[théorème~3.40 et
+corollaire~3.41]{cn-ckd}. Le théorème de $\ell$-parité de T. et
+V. Dokchitser \cite[théorème~1.4]{cn-dd} donne, pour \emph{tout} premier
+$\ell$, $(-1)^{r_\ell}=w(E/\mathbb Q)=-1$. La suite exacte de Kummer
+donne
+\[
+ r_\ell=r+\operatorname{corang}_{\mathbb Z_\ell}\Sha[\ell^\infty].
+\]
+Si $\Sha[\ell^\infty]$ est fini pour un $\ell$, $r$ est impair, donc
+positif. Si au contraire $n$ n'est pas congruent, $r=0$ et chaque
+$\Sha[\ell^\infty]$ a un corang impair, donc positif. Ces groupes sont
+de type cofini ; chacun contient une copie de
+$\mathbb Q_\ell/\mathbb Z_\ell$, et leur somme directe est une copie de
+$\mathbb Q/\mathbb Z$.
+\end{proof}
+
+\paragraph{Dans la descente.}
+Soit $S_m$ l'image de $\operatorname{Sel}_{2^m}(E/\mathbb Q)$ dans
+$\operatorname{Sel}_2(E/\mathbb Q)$ par la multiplication par $2^{m-1}$
+sur les coefficients de torsion. La comparaison des deux suites de
+Kummer donne
+\[
+ 0\longrightarrow E(\mathbb Q)/2E(\mathbb Q)\longrightarrow S_m
+  \longrightarrow 2^{m-1}\Sha[2^m]\longrightarrow0.
+\]
+Dans le cas hypothétique de rang nul, un élément d'ordre deux d'une
+copie de $\mathbb Q_2/\mathbb Z_2$ dans $\Sha$ appartient à
+$2^{m-1}\Sha[2^m]$ pour tout $m$. Tout relèvement dans
+$\operatorname{Sel}_2$ appartient donc à tous les $S_m$, puisque chacun
+contient l'image de Kummer entière. Même après avoir retiré les deux
+dimensions de la torsion rationnelle, une classe non nulle survit à
+tous les niveaux de descente. Le sous-groupe divisible de $\Sha$ est
+exactement le noyau de l'accouplement de Cassels--Tate
+\cite[chapitre~IV, théorème~5.4]{cn-milne}.
+
+\paragraph{Le rang analytique.}
+Il serait impair et au moins trois : le rang analytique un entraîne le
+rang algébrique un par Gross--Zagier et Kolyvagin \cite{cn-gzk}. De
+plus, pour tout $\ell\equiv1\pmod4$ ne divisant pas $2n$, on aurait
+$r_\ell\ge3$. En effet $E$ a multiplication complexe par
+$\mathbb Z[i]$, ces premiers sont de bonne réduction ordinaire, et
+$r_\ell=1$ entraînerait le rang analytique un par le théorème
+$p$-réciproque de Burungale et Tian \cite{cn-bt}.
+
+\section{Les progressions que l'on sait traiter}
+
+Considérons une progression $a+d\mathbb N$ avec $\gcd(a,d)=1$, et
+posons $g=\gcd(d,8)$.
+
+\begin{proposition}[Une infinité de non-congruents]\label{cn:progressions}
+Pour tout $t\ge1$ tel que $3^t\equiv a\pmod g$, la progression
+$a+d\mathbb N$ contient une infinité d'entiers sans facteur carré, non
+congruents, ayant exactement $t$ facteurs premiers.
+\end{proposition}
+
+\begin{proof}
+Choisissons des premiers distincts $p_1,\ldots,p_{t-1}$, premiers à
+$d$, chacun congru à $3$ modulo $8$ et à $1$ modulo chacun des
+précédents. Posons $P=p_1\cdots p_{t-1}$ ($P=1$ si $t=1$), puis
+choisissons le dernier premier avec
+\[
+ p_t\equiv3\pmod8,\qquad p_t\equiv aP^{-1}\pmod d,\qquad
+ p_t\equiv1\pmod P.
+\]
+Les deux premières conditions sont compatibles car
+$3P\equiv3^t\equiv a\pmod g$. Le théorème chinois et celui de Dirichlet
+fournissent ces choix. Tous les $p_i$ valent $3$ modulo $4$ et
+$p_i\equiv1\pmod{p_j}$ pour $j<i$ ; la réciprocité quadratique donne
+\[
+ \left(\frac{p_j}{p_i}\right)=-\left(\frac{p_i}{p_j}\right)=-1
+ \qquad(j<i).
+\]
+Le théorème d'Iskra \cite[proposition~1.1]{cn-rsy} rend $Pp_t$ non
+congruent. On fait varier $p_t$.
+\end{proof}
+
+Comme $3^t$ vaut alternativement $3$ et $1$ modulo $8$, un tel $t$
+existe sauf si $8\mid d$ et $a\equiv5$ ou $7\pmod 8$. Ces progressions
+restantes sont contenues dans les deux classes de ce chapitre, où la
+conjecture de parité prédit que tous les termes sont congruents.
+Le théorème~\ref{cn:sha} dit ce qu'un terme non congruent coûterait.
+
+\section{Une vérification jusqu'à \texorpdfstring{$1\,100\,000$}{1100000}}
+
+\begin{proposition}[Vérification finie]\label{cn:finite}
+Tout entier $n\le1\,100\,000$ congru à $5$ ou $7$ modulo $8$ est
+congruent.
+\end{proposition}
+
+\begin{proof}
+On se ramène à $n$ sans facteur carré. Elkies \cite{cn-elkies} traite
+$n<10^6$. Dans $]10^6,1\,100\,000]$, il y a $10\,128$ entiers sans
+facteur carré dans la classe $5$ et $10\,134$ dans la classe $7$. Pour
+$10\,099$ et $10\,107$ d'entre eux respectivement, un calcul certifié
+donne $L'(E_n,1)>0$. Le signe étant $-1$, le rang analytique vaut un, et
+Gross--Zagier et Kolyvagin donnent un rang un. Les $29+27$ autres sont
+traités par des triangles exacts, dans le tableau ci-dessous.
+\end{proof}
+
+\paragraph{Le test de la dérivée.}
+Pour $n$ impair sans facteur carré, le conducteur est $N=32n^2$ ;
+posons $\lambda_n=2\pi/\sqrt N=\pi/(2\sqrt2\,n)$. Les coefficients de
+$E_1:y^2=x^3-x$ sont donnés par la multiplication complexe
+\cite[théorème~5.5]{cn-tamiozzo} :
+\[
+ a_m=\sum_{\substack{x^2+y^2=m,\ x\ \mathrm{impair},\ y\ \mathrm{pair}\\
+                     x+y\equiv1\ (\mathrm{mod}\ 4)}} x .
+\]
+Seuls les $m\equiv1\pmod4$ contribuent, et la torsion par $n$ multiplie
+$a_m$ par le symbole de Jacobi $(m/n)$. En coupant l'intégrale de Mellin
+au centre de l'équation fonctionnelle, en dérivant en $1$ et en
+intégrant par parties, on obtient, avec
+$\mathcal E(t)=\int_t^\infty e^{-x}\,dx/x$,
+\[
+ \frac{L'(E_n,1)}2=\sum_{m\ge1}\frac{a_m}m\left(\frac mn\right)
+                   \mathcal E(\lambda_nm).
+\]
+On a $|a_m|\le2m$. Avec $M=2\cdot10^7$ et $\lambda_n>10^{-6}$, la queue
+au-delà de $M$ est inférieure à $2e^{-20}/(20(e^{10^{-6}}-1))<0{,}00021$.
+Pour traiter tout l'intervalle avec les mêmes poids, on pose
+$n_0=1\,050\,000$, $u=1-n_0/n$ (donc $|u|\le1/20$) et l'on emploie
+\[
+ \mathcal E(t(1-v))=\mathcal E(t)+\sum_{j\ge1}\frac{C_j(t)}jv^j,\qquad
+ C_j(t)=e^{-t}\sum_{i=0}^{j-1}\frac{t^i}{i!},
+\]
+dont la dérivée en $v$ est $e^{-t}e^{tv}/(1-v)$. Comme $0\le C_j\le1$,
+cinq termes coûtent moins de $3\cdot10^{-9}$ par intégrale. Le calcul
+est mené en entiers, en unités $2^{-60}$ pour les exponentielles et
+$2^{-39}$ pour les six colonnes de poids ; la même relation, avec
+$v=1/m$, sert à remonter $\mathcal E(hm)$ depuis $m=M$. Le budget
+d'erreur, qui additionne les arrondis, la queue de la série et la
+troncature en $u$, reste sous $0{,}001$. La plus petite valeur obtenue
+hors des $56$ cas du tableau est $21\,137\,043\,261/2^{39}>0{,}038$, en
+$n=1\,024\,909$.
+
+Le programme de ce calcul n'est pas joint au volume. Un résultat
+négatif ou petit n'y est jamais interprété comme une annulation, ni
+une annulation comme un rang nul : les cas douteux passent au tableau.
+
+\paragraph{Les triangles.}
+Pour chaque ligne $(n,r,s)$ du tableau, $rs(r^2-s^2)=nk^2$ avec $k$
+entier, et le triangle
+\[
+ \frac1k\bigl(r^2-s^2,\ 2rs,\ r^2+s^2\bigr)
+\]
+a l'aire $n$. Le fichier \texttt{certificat\_congruents.py} vérifie
+ces identités en entiers pour les $56$ lignes, ainsi que les deux
+comptes d'entiers sans facteur carré.
+
+\begin{center}
+\small
+\begin{tabular}{rrr@{\qquad}rrr}
+\hline
+$n$ & $r$ & $s$ & $n$ & $r$ & $s$\\ \hline
+1000495 & 1156805 & 800396 & 1043095 & 238144 & 193505\\
+1003749 & 36100 & 32379 & 1051773 & 5476 & 3075\\
+1005279 & 784 & 41 & 1054119 & 1100401 & 481024\\
+1005685 & 123541 & 107584 & 1054685 & 5701 & 2704\\
+1006415 & 729 & 604 & 1056261 & 3725 & 3364\\
+1007367 & 126810121 & 98520000 & 1059253 & 243997 & 19172\\
+1008095 & 3097601 & 3520 & 1059495 & 3071 & 196\\
+1008893 & 106416241029425 & 88928463607504 & 1060031 & 3268864 & 516961\\
+1009079 & 43873 & 13248 & 1060639 & 32024513 & 31959488\\
+1011237 & 3025 & 2512 & 1063095 & 192 & 187\\
+1012181 & 167693 & 11236 & 1067495 & 19409 & 14080\\
+1016335 & 50215 & 36864 & 1067605 & 6608 & 47\\
+1017127 & 2448 & 1273 & 1067845 & 26045 & 3844\\
+1017685 & 5501 & 740 & 1074885 & 348 & 5\\
+1018181 & 2209 & 1616 & 1076271 & 11449 & 3868\\
+1020773 & 3029 & 4 & 1078861 & 3426908 & 6701\\
+1021197 & 105412 & 11163 & 1079845 & 6125 & 1796\\
+1021447 & 6990736 & 1895625 & 1082711 & 78961 & 75712\\
+1022431 & 595984 & 230297 & 1084807 & 660969 & 470000\\
+1023287 & 2350089 & 2337136 & 1084935 & 604 & 479\\
+1026069 & 400 & 59 & 1085469 & 148 & 127\\
+1028783 & 112148 & 2773 & 1087877 & 10672 & 2097\\
+1028805 & 641 & 320 & 1093549 & 13568 & 7943\\
+1032413 & 3017169 & 27856 & 1093735 & 2916 & 1985\\
+1033879 & 319 & 144 & 1094205 & 3072 & 3065\\
+1036685 & 389 & 144 & 1096095 & 15184 & 125\\
+1037645 & 1369 & 80 & 1096439 & 6822544 & 6347097\\
+1040677 & 80833250441 & 80265429200 & 1098021 & 9717 & 9604\\\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Un cas difficile.}
+Pour $n=1\,008\,893=pq$, $p=829$, $q=1217$, le test de la dérivée ne
+conclut pas. Une équation quartique donne le point :
+\[
+ 2213^4+4p^2\cdot74^4=q\cdot295705^2.
+\]
+Avec $r=q\cdot295705^2$ et $s=p(2\cdot2213\cdot74)^2$, on a
+$r\pm s=(2213^2\pm2p\cdot74^2)^2$, donc $rs(r^2-s^2)/n$ est un carré.
+
+\medskip
+Ce résultat est fini. Il ne dit rien des tordues pour lesquelles
+$L'(E_n,1)=0$, où ce test ne fournit aucun point, et il n'emploie
+aucune hypothèse de finitude sur $\Sha$.
+
+\JoindreCertificat{certificat_congruents.py}
+
 \clearpage\phantomsection\addcontentsline{toc}{part}{Annexes}
 \appendix
 \chapter{Compléments algébriques et détails des calculs}
@@ -19789,7 +20028,7 @@ et des chemins binaires. Il n'est pas nécessaire de supposer connues des
 données numériques non communiquées.
 
 \paragraph{Pièces jointes au volume.}
-Cette édition incorpore les quatorze fichiers suivants :
+Cette édition incorpore les quinze fichiers suivants :
 \begin{quote}\small\ttfamily
 certificat\_fusion.py\\
 certificat\_positions.py\\
@@ -19804,7 +20043,8 @@ couplages\_rang3.json\\
 rangs\_projectifs.json\\
 controle\_geometrie\_reelle.py\\
 controle\_rayons\_ponderes.py\\
-certificat\_bordure\_impaire.py
+certificat\_bordure\_impaire.py\\
+certificat\_congruents.py
 \end{quote}
 Certains navigateurs (Chrome, Safari) et Aperçu sur macOS ne montrent pas
 les pièces jointes d'un document PDF. On peut les extraire depuis le
@@ -20668,6 +20908,40 @@ J. Combin. Des. \textbf{13} (2005), 435--440.
 M. Weimann et J. Roé, \emph{A short introduction to valued fields},
 corollaires 2.4 et 3.4, section 4.1,
 \url{https://weimann.users.lmno.cnrs.fr/Valued_Fields.pdf}.
+\bibitem{cn-ckd}
+L. Cowland Kellock et V. Dokchitser, \emph{Root numbers and parity phenomena},
+Bull. London Math. Soc. \textbf{55} (2023), théorème~3.40,
+\url{https://doi.org/10.1112/blms.12931}.
+
+\bibitem{cn-dd}
+T. Dokchitser et V. Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients
+modulo squares}, Ann. of Math. \textbf{172} (2010), 567--596.
+
+\bibitem{cn-milne}
+J. S. Milne, \emph{Elliptic Curves}, 2\textsuperscript{e} éd., 2020,
+section sur l'accouplement de Cassels, \url{https://jmilne.org/math/Books/EC2.pdf}.
+
+\bibitem{cn-gzk}
+B. Gross et D. Zagier, \emph{Heegner points and derivatives of $L$-series},
+Invent. Math. \textbf{84} (1986) ; V. Kolyvagin, \emph{Euler systems}, 1990.
+
+\bibitem{cn-bt}
+A. Burungale et Y. Tian, \emph{$p$-converse to a theorem of Gross--Zagier,
+Kolyvagin and Rubin}, Invent. Math. \textbf{220} (2020),
+\url{https://doi.org/10.1007/s00222-019-00929-7}.
+
+\bibitem{cn-rsy}
+L. Reinholz, B. K. Spearman et Q. Yang, \emph{Families of non-congruent
+numbers with arbitrarily many prime factors}, proposition~1.1 (théorème d'Iskra).
+
+\bibitem{cn-elkies}
+N. D. Elkies, \emph{Curves $Dy^2=x^3-x$ of odd analytic rank}, ANTS V (2002),
+244--251, \url{https://arxiv.org/abs/math/0208056}.
+
+\bibitem{cn-tamiozzo}
+M. Tamiozzo, \emph{Zeta and $L$-functions of elliptic curves}, Bologne, 2014,
+théorème~5.5 avec $D=1$.
+
 \end{thebibliography}
 
 
